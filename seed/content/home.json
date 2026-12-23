@@ -1,0 +1,64 @@
+[
+  {
+    "_handle": "home",
+    "_publish": true,
+    "title": "Home",
+    "seo_title": "Pannier: content in Go, an admin for people",
+    "badge": "Beta",
+    "badge_text": "Pannier 0.6, on Laravel Go",
+    "heading": "Content in Go. An admin for people.",
+    "lede": "Pannier is an open-source CMS and data platform. You define collections in Go; Pannier gives you the tables, a REST API, permissions and this admin, in one binary.",
+    "command": "go run github.com/panniercms/pannier/cmd/pannier-new@latest mysite",
+    "shot_light": "editor-light.webp",
+    "shot_dark": "editor-dark.webp",
+    "phone": "site-phone.webp",
+    "picture_caption": "One binary, both sides: the room Orchard in the admin, and on the guesthouse's site. This is the Fernhallow starter in 0.6.",
+    "admin_kicker": "The admin",
+    "admin_heading": "Made for the people who write, book and publish.",
+    "admin_intro": "It is embedded in the binary, in light and dark, in 14 languages, with WCAG 2.2 AA as its target.",
+    "tour": [
+      {
+        "heading": "Every file in one library.",
+        "text": "Images, video, audio and PDFs, in folders. Images get the sizes your templates ask for, cropped around the point you choose.",
+        "points": "Alt text and captions in each language\nA file in use cannot be deleted by mistake\nServed by the API at `/api/v1/media`",
+        "image_light": "media-light.webp",
+        "image_dark": "media-dark.webp"
+      },
+      {
+        "heading": "Not only pages: bookings, orders, anything with rules.",
+        "text": "Data collections keep only what changed, check rules in each write, and number records like `BK-2026-0042`. A timeline shows them by date.",
+        "points": "No two bookings of one room overlap: the write is refused\nRecord actions such as Check in\nCalendar feeds, and calendars imported to block dates",
+        "image_light": "timeline-light.webp",
+        "image_dark": "timeline-dark.webp"
+      }
+    ],
+    "code_kicker": "For developers",
+    "code_heading": "Twelve lines of Go. All of this from them.",
+    "code_intro": "Pannier is a Laravel Go package. Your application imports it, lists its collections, and stays yours.",
+    "code_sample": "articles",
+    "gives": [
+      {"label": "go run . pannier:migrate", "is_code": true, "text": "The table, planned first. It refuses to lose data unless you ask."},
+      {"label": "GET /api/v1/articles", "is_code": true, "text": "Filters, expansion, field selection, ETags and an OpenAPI 3.1 document."},
+      {"label": "interface Article", "is_code": true, "text": "TypeScript and Go types, generated."},
+      {"label": "Articles in the admin", "text": "A table to browse, the editor, Draft and Published, history."},
+      {"label": "Roles decide who may", "text": "Read, create, update, publish, per collection and per field."}
+    ],
+    "starters_kicker": "Starters",
+    "starters_heading": "Begin with a whole site.",
+    "starters_intro": "A starter is a site you copy and make your own: collections, templates, styles and demo content. Nothing ties it to the starter afterwards.",
+    "facts": [
+      {"title": "Languages", "text": "Localized fields with fallback, side-by-side compare, roles limited to some languages. The admin itself in 14."},
+      {"title": "Versions", "text": "Every change, with who, when, what and where from, beside an audit log. Restore any of them."},
+      {"title": "Permissions", "text": "Roles you define, own records, field rules and “View as”. Passkeys, two-step sign-in, tokens that expire."},
+      {"title": "Everything is free", "text": "Apache 2.0. There is no enterprise edition, and there never will be."}
+    ],
+    "start_kicker": "Start",
+    "start_heading": "A site of your own in two commands.",
+    "start_intro": "You need Go 1.27 and make. SQLite is the default; PostgreSQL works too.",
+    "steps": [
+      {"label": "Make the site from a starter", "command": "go run github.com/panniercms/pannier/cmd/pannier-new@latest mysite"},
+      {"label": "Run it", "command": "cd mysite && make dev", "note": "It loads the demo content, prints an admin's password once, and serves the site on localhost:8000, with the admin at /admin."}
+    ],
+    "beta": "**Pannier is in beta (0.6).** It is built on Laravel Go, which is in beta too. While the version starts with 0, a minor release may break the public API: read the [changelog](/changelog) before you upgrade, and keep backups."
+  }
+]

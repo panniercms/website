@@ -1,0 +1,27 @@
+[
+  {
+    "_handle": "main",
+    "title": "Main menu",
+    "key": "main",
+    "items": [
+      {"link": {"type": "url", "url": "/guides", "label": "Guides"}},
+      {"link": {"type": "url", "url": "/starters", "label": "Starters"}},
+      {"link": {"type": "url", "url": "/changelog", "label": "Changelog"}},
+      {"link": {"type": "url", "url": "https://github.com/panniercms/pannier", "label": "GitHub"}}
+    ]
+  },
+  {
+    "_handle": "footer",
+    "title": "Footer menu",
+    "key": "footer",
+    "items": [
+      {"link": {"type": "url", "url": "/guides", "label": "Guides"}},
+      {"link": {"type": "url", "url": "/guides/first-site", "label": "Your first site"}},
+      {"link": {"type": "url", "url": "/starters", "label": "Starters"}},
+      {"link": {"type": "url", "url": "/changelog", "label": "Changelog"}},
+      {"link": {"type": "record", "collection": "pages", "id": "about"}},
+      {"link": {"type": "record", "collection": "pages", "id": "privacy"}},
+      {"link": {"type": "url", "url": "https://github.com/panniercms/pannier", "label": "GitHub"}}
+    ]
+  }
+]

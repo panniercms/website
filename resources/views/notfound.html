@@ -1,0 +1,20 @@
+{{/* The 404 page: search, with sections found from the address's words. */}}
+{{template "layout" .}}
+
+{{- define "content" -}}
+<main id="main" class="narrow page notfound">
+  <div class="page-head">
+    <p class="status" aria-hidden="true">404</p>
+    <h1>{{str "not_found_title"}}</h1>
+    <p class="lede">{{str "not_found_text"}}</p>
+  </div>
+  {{template "partials.search" (dict "ID" "notfound" "Query" .Query)}}
+  {{with .Guesses}}
+  <h2 class="guess-title">{{str "not_found_guess"}}</h2>
+  <ol class="result-list">
+    {{range .}}<li><a href="{{.URL}}"><span class="where">{{.Guide}}{{with .Section}} <span aria-hidden="true">›</span> {{.}}{{end}}</span>{{with .Snippet}}<span class="snippet">{{snippet .}}</span>{{end}}</a></li>{{end}}
+  </ol>
+  {{end}}
+  <p class="actions"><a class="btn btn-primary" href="/">{{str "not_found_home"}}</a></p>
+</main>
+{{- end -}}

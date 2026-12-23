@@ -1,0 +1,7 @@
+/.env
+/storage/*
+!/storage/.gitkeep
+/site
+/bin/
+*.sqlite
+*.sqlite-*

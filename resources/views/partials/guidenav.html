@@ -1,0 +1,8 @@
+{{/* Every guide, in its group, the current one marked. (dict "L" library
+     "Current" name "ID" unique id) */}}
+{{- $cur := .Current}}{{$id := .ID -}}
+{{range $i, $g := .L.Groups}}
+<div class="nav-group"><p class="nav-group-title" id="g-{{$id}}-{{$i}}">{{$g.Title}}</p><ul aria-labelledby="g-{{$id}}-{{$i}}">
+{{range $g.Guides}}<li><a href="{{.Path}}"{{if eq .Name $cur}} aria-current="page"{{end}}>{{.Doc.Title}}</a></li>{{end}}
+</ul></div>
+{{end}}

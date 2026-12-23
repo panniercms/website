@@ -1,0 +1,9 @@
+{{/* The guides' frame: the list beside the page on wide screens, behind
+     "All guides" on narrow ones. (dict "P" page data "Current" guide name)
+     The page's own content follows in the view that includes it. */}}
+<div class="side">
+  {{template "partials.search" (dict "ID" "side" "Query" .P.Query)}}
+  <nav aria-label="{{str "guides"}}">
+    {{template "partials.guidenav" (dict "L" .P.Library "Current" .Current "ID" "side")}}
+  </nav>
+</div>

@@ -1,0 +1,3 @@
+{{/* The logo, which leads home: the lockup as it is, the light one in the
+     dark scheme. (dict "Label" name "Height" pixels) */}}
+<a class="logo" href="/"><picture><source srcset="{{asset "img/lockup-horizontal-light.svg"}}" media="(prefers-color-scheme: dark)"><img src="{{asset "img/lockup-horizontal.svg"}}" alt="{{.Label}}" width="{{if eq .Height 20}}98{{else}}117{{end}}" height="{{.Height}}"></picture></a>

@@ -1,0 +1,11 @@
+{{/* The guides' list and search on narrow screens: a <details> that opens
+     without JavaScript. (dict "P" page data "Current" guide name) */}}
+<details class="disclosure mobile-only">
+  <summary>{{str "all_guides"}}</summary>
+  <div class="inner">
+    {{template "partials.search" (dict "ID" "mobile" "Query" .P.Query)}}
+    <nav aria-label="{{str "all_guides"}}">
+      {{template "partials.guidenav" (dict "L" .P.Library "Current" .Current "ID" "mobile")}}
+    </nav>
+  </div>
+</details>

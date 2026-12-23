@@ -1,0 +1,6 @@
+[
+  {"_handle": "docs", "from": "/docs", "to": "/guides", "note": "The guides are docs/ in Pannier's repository."},
+  {"_handle": "docs-files", "from": "/docs/(.+?)(\\.md)?", "match": "regex", "to": "/guides/$1", "note": "Links to docs/<guide>.md, copied from the repository."},
+  {"_handle": "documentation", "from": "/documentation", "to": "/guides"},
+  {"_handle": "changes", "from": "/CHANGELOG.md", "to": "/changelog", "note": "Links copied from the repository."}
+]

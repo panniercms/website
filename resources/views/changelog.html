@@ -1,0 +1,31 @@
+{{/* A release of Pannier, from CHANGELOG.md: the latest at /changelog,
+     the others at /changelog/<version>, with the list of every release. */}}
+{{template "layout" .}}
+{{define "bodyclass"}}docs{{end}}
+
+{{- define "content" -}}
+{{$r := .Release}}
+<div class="layout">
+  <div class="side">
+    <nav aria-label="{{str "releases"}}">
+      <div class="nav-group"><p class="nav-group-title" id="releases-side">{{str "releases"}}</p><ul aria-labelledby="releases-side">
+      {{range $i, $rel := .Library.Releases}}<li><a href="{{if eq $i 0}}/changelog{{else}}/changelog/{{$rel.Version}}{{end}}"{{if eq $rel.Version $r.Version}} aria-current="page"{{end}}>{{$rel.Version}} <span class="date">{{$rel.Date}}</span></a></li>{{end}}
+      </ul></div>
+    </nav>
+  </div>
+  <main id="main" class="article">
+    <div class="doc">
+      {{if .Latest}}<h1>{{str "changelog"}}</h1><p class="lede">{{str "changelog_intro"}}</p>{{else}}<p class="crumbs"><a href="/changelog">{{str "changelog"}}</a></p>{{end}}
+    </div>
+    <article class="doc release">
+      {{if .Latest}}<h2 class="release-title">Pannier {{$r.Version}}</h2>{{else}}<h1>Pannier {{$r.Version}}</h1>{{end}}
+      <p class="released">{{str "released" "date" $r.Date}}</p>
+      {{$r.Doc.HTML}}
+    </article>
+    <details class="disclosure mobile-only releases-mobile">
+      <summary>{{str "releases"}}</summary>
+      <ul class="inner">{{range $i, $rel := .Library.Releases}}<li><a href="{{if eq $i 0}}/changelog{{else}}/changelog/{{$rel.Version}}{{end}}"{{if eq $rel.Version $r.Version}} aria-current="page"{{end}}>{{$rel.Version}}, {{$rel.Date}}</a></li>{{end}}</ul>
+    </details>
+  </main>
+</div>
+{{- end -}}

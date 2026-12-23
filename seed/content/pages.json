@@ -1,0 +1,18 @@
+[
+  {
+    "_handle": "about",
+    "_publish": true,
+    "title": "About",
+    "slug": "about",
+    "summary": "What Pannier is, its licence, and who makes it.",
+    "body": "@about.md"
+  },
+  {
+    "_handle": "privacy",
+    "_publish": true,
+    "title": "Privacy",
+    "slug": "privacy",
+    "summary": "This site sets no cookies for visitors and has no trackers.",
+    "body": "@privacy.md"
+  }
+]

@@ -1,0 +1,25 @@
+{{/* The starters, each with what it holds and the command that makes it. */}}
+{{template "layout" .}}
+
+{{- define "content" -}}
+<main id="main" class="wrap page">
+  <div class="page-head">
+    <h1>{{str "starters_title"}}</h1>
+    <p class="lede">{{str "starters_intro"}}</p>
+  </div>
+  {{range .Starters}}
+  <article id="{{.slug}}" class="starter-full" aria-labelledby="{{.slug}}-title"{{editable . "title"}}>
+    {{with media .image}}<img loading="lazy" decoding="async" src="{{local .URL}}" width="{{.Width}}" height="{{.Height}}" sizes="(min-width: 1240px) 640px, (min-width: 900px) 52vw, 92vw" srcset="{{with .Card}}{{local .}} 720w, {{end}}{{local .URL}} {{.Width}}w" alt="{{.Alt}}">{{end}}
+    <div>
+      <h2 id="{{.slug}}-title">{{.title}}</h2>
+      <p class="summary">{{.summary}}</p>
+      {{with .body}}<div class="prose">{{richtext .}}</div>{{end}}
+      {{with .command}}
+      <p class="install">{{str "install"}}</p>
+      <div class="cmd"><code>{{.}}</code><button class="copy" type="button" hidden>{{copyicon}}<span>{{str "copy"}}</span><span class="visually-hidden"> {{str "copy_code"}}</span></button></div>
+      {{end}}
+    </div>
+  </article>
+  {{end}}
+</main>
+{{- end -}}

@@ -1,0 +1,25 @@
+{{/* The list of guides, in their groups, with each one's first sentence. */}}
+{{template "layout" .}}
+{{define "bodyclass"}}docs{{end}}
+
+{{- define "content" -}}
+<div class="layout layout-wide">
+  {{template "partials.docs" (dict "P" . "Current" "")}}
+  <main id="main" class="article">
+    {{template "partials.docsmobile" (dict "P" . "Current" "")}}
+    <div class="doc">
+      <h1>{{str "guides"}}</h1>
+      <p class="lede">{{str "guides_intro"}}</p>
+    </div>
+    {{range .Library.Groups}}
+    <section class="guide-group" aria-labelledby="{{groupid .Title}}">
+      <h2 id="{{groupid .Title}}">{{.Title}}</h2>
+      <ul class="guide-list">
+        {{range .Guides}}<li><a href="{{.Path}}"><strong>{{.Doc.Title}}</strong><span>{{summary .Doc.Lede}}</span></a></li>{{end}}
+      </ul>
+    </section>
+    {{end}}
+    <div class="edit"><span>{{str "from_file" "file" "docs/" "version" .Library.Source.Version}}</span><a href="{{repository}}/tree/{{.Library.Source.Version}}/docs">{{str "on_github"}}</a></div>
+  </main>
+</div>
+{{- end -}}

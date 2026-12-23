@@ -1,0 +1,39 @@
+{{/* A guide: Pannier's Markdown, rendered when the site starts
+     (guides/guides.go), between the list of guides and "On this page". */}}
+{{template "layout" .}}
+{{define "bodyclass"}}docs{{end}}
+
+{{- define "content" -}}
+{{$g := .Guide}}
+<div class="layout">
+  {{template "partials.docs" (dict "P" . "Current" $g.Name)}}
+  <main id="main" class="article">
+    {{template "partials.docsmobile" (dict "P" . "Current" $g.Name)}}
+    <nav class="crumbs" aria-label="{{str "breadcrumb"}}"><ol><li><a href="/guides">{{str "guides"}}</a></li><li><a href="/guides#{{groupid $g.Group}}">{{$g.Group}}</a></li></ol></nav>
+    {{with $g.Doc.Headings}}
+    <details class="disclosure toc-mobile">
+      <summary>{{str "on_this_page"}}</summary>
+      <nav class="inner toc" aria-label="{{str "on_this_page"}}">
+        {{template "partials.toc" (dict "H" . "ID" "mobile")}}
+      </nav>
+    </details>
+    {{end}}
+    <article class="doc">
+      <h1>{{$g.Doc.Title}}</h1>
+      {{$g.Doc.HTML}}
+    </article>
+    <nav class="pager" aria-label="{{str "pager"}}">
+      {{with $g.Prev}}<a class="prev" href="{{.Path}}" rel="prev"><span>{{str "previous"}}</span><strong>{{.Doc.Title}}</strong></a>{{end}}
+      {{with $g.Next}}<a class="next" href="{{.Path}}" rel="next"><span>{{str "next"}}</span><strong>{{.Doc.Title}}</strong></a>{{end}}
+    </nav>
+    <div class="edit"><span>{{str "from_file" "file" $g.File "version" .Library.Source.Version}}</span><a href="{{.GitHub}}">{{str "on_github"}}</a></div>
+  </main>
+  {{with $g.Doc.Headings}}
+  <div class="rail">
+    <nav class="toc" aria-label="{{str "on_this_page"}}">
+      {{template "partials.toc" (dict "H" . "ID" "rail")}}
+    </nav>
+  </div>
+  {{end}}
+</div>
+{{- end -}}

@@ -1,0 +1,13 @@
+{{/* A page of text, such as About: a record of the pages collection. */}}
+{{template "layout" .}}
+
+{{- define "content" -}}
+{{$p := .Page}}
+<main id="main" class="narrow page">
+  <div class="page-head">
+    <h1{{editable $p "title"}}>{{$p.title}}</h1>
+    {{with $p.summary}}<p class="lede"{{editable $p "summary"}}>{{.}}</p>{{end}}
+  </div>
+  {{with $p.body}}<div class="prose"{{editable $p "body"}}>{{richtext .}}</div>{{end}}
+</main>
+{{- end -}}

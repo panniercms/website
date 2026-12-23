@@ -1,0 +1,10 @@
+{{/* The search box: a form that works without JavaScript, and shows
+     results as one types with it (site.js). (dict "ID" unique id "Query"
+     text "Autofocus" bool) */}}
+<form class="docs-search" role="search" action="/guides/search" method="get" data-search>
+  <label class="visually-hidden" for="q-{{.ID}}">{{str "search_label"}}</label>
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+  <input id="q-{{.ID}}" name="q" type="search" value="{{.Query}}" placeholder="{{str "search_label"}}" autocomplete="off" spellcheck="false" enterkeyhint="search">
+  <button class="visually-hidden" type="submit">{{str "search_button"}}</button>
+  <div class="live-results" hidden></div>
+</form>

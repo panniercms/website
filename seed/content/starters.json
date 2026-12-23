@@ -1,0 +1,39 @@
+[
+  {
+    "_handle": "fernhallow",
+    "_publish": true,
+    "title": "Fernhallow, a guesthouse that takes bookings",
+    "slug": "fernhallow",
+    "key": "fernhallow",
+    "summary": "Guests choose dates and a room and pay a deposit, through a pretend provider until you connect yours. The house sees every stay on a timeline, and two guests never get the same night.",
+    "body": "@fernhallow.md",
+    "command": "pannier-new mysite --starter fernhallow",
+    "image": "starter-fernhallow.webp",
+    "lead": true,
+    "position": 1
+  },
+  {
+    "_handle": "studio",
+    "_publish": true,
+    "title": "Studio, a small business",
+    "slug": "studio",
+    "key": "studio",
+    "summary": "Pages built from blocks, services, a team and a contact form. Three themes. The default.",
+    "body": "@studio.md",
+    "command": "pannier-new mysite",
+    "image": "starter-studio.webp",
+    "position": 2
+  },
+  {
+    "_handle": "journal",
+    "_publish": true,
+    "title": "Journal, a magazine",
+    "slug": "journal",
+    "key": "journal",
+    "summary": "Articles, topics, authors, search, feeds and a newsletter form. Three themes.",
+    "body": "@journal.md",
+    "command": "pannier-new mysite --starter journal",
+    "image": "starter-journal.webp",
+    "position": 3
+  }
+]

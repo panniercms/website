@@ -1,0 +1,6 @@
+{{/* "On this page": a guide's level-two and level-three headings. (dict
+     "H" headings "ID" unique id) */}}
+<p class="toc-title" id="toc-title-{{.ID}}">{{str "on_this_page"}}</p>
+<ul aria-labelledby="toc-title-{{.ID}}">
+{{range .H}}<li{{if eq .Level 3}} class="sub"{{end}}><a href="#{{.ID}}">{{.Text}}</a></li>
+{{end}}</ul>

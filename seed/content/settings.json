@@ -1,0 +1,12 @@
+[
+  {
+    "_handle": "settings",
+    "site_name": "Pannier",
+    "tagline": "An open-source CMS for sites, data and applications, in one Go binary.",
+    "repository": "https://github.com/panniercms/pannier",
+    "footer": "Apache License 2.0",
+    "seo_description": "Pannier is an open-source CMS and data platform in Go. Define collections in code; get the database tables, a REST API, permissions and an admin, in one binary.",
+    "seo_title_template": "{title} · {site}",
+    "seo_image": "share.png"
+  }
+]

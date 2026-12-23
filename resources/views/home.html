@@ -1,0 +1,133 @@
+{{/* The home page: one record of the home collection, its parts in the
+     order below. Every word and picture is the record's, which an editor
+     changes in the admin; the code is the example the record names, from
+     samples/. */}}
+{{template "layout" .}}
+{{define "bodyclass"}}home{{end}}
+
+{{- define "content" -}}
+{{$h := .Home}}
+<main id="main">
+  <div class="hero wrap">
+    {{with $h.badge_text}}<a class="eyebrow" href="#beta"{{editable $h "badge_text"}}>{{with $h.badge}}<b>{{.}}</b> {{end}}{{.}}</a>{{end}}
+    <h1{{editable $h "heading"}}>{{$h.heading}}</h1>
+    {{with $h.lede}}<p class="lede"{{editable $h "lede"}}>{{.}}</p>{{end}}
+    {{with $h.command}}
+    <div class="actions">
+      <div class="cmd"{{editable $h "command"}}><code>{{.}}</code><button class="copy" type="button" hidden>{{copyicon}}<span>{{str "copy"}}</span><span class="visually-hidden"> {{str "copy_code"}}</span></button></div>
+    </div>
+    {{end}}
+  </div>
+
+  {{with $h.shot_light}}
+  <div class="stage wrap">
+    <figure>
+      <div class="panel"{{editable $h "shot_light"}}>
+        {{template "partials.shot" (dict "Light" $h.shot_light "Dark" $h.shot_dark "Class" "admin" "Sizes" "(min-width: 1240px) 1000px, 90vw" "Lazy" false)}}
+        {{with media $h.phone}}<img class="phone" src="{{local .URL}}" width="{{.Width}}" height="{{.Height}}" alt="{{.Alt}}" decoding="async">{{end}}
+      </div>
+      {{with $h.picture_caption}}<figcaption{{editable $h "picture_caption"}}>{{.}}</figcaption>{{end}}
+    </figure>
+  </div>
+  {{end}}
+
+  {{if or $h.admin_heading $h.tour}}
+  <section id="tour" class="tour wrap" aria-labelledby="tour-title">
+    <div class="section-head">
+      {{with $h.admin_kicker}}<span class="kicker"{{editable $h "admin_kicker"}}>{{.}}</span>{{end}}
+      <h2 id="tour-title"{{editable $h "admin_heading"}}>{{$h.admin_heading}}</h2>
+      {{with $h.admin_intro}}<p{{editable $h "admin_intro"}}>{{.}}</p>{{end}}
+    </div>
+    {{range $i, $t := records $h.tour}}
+    <div class="tour-item{{if odd $i}} flip{{end}}"{{editable $h "tour" $t._key}}>
+      <div>
+        <h3{{editable $h "tour" $t._key "heading"}}>{{$t.heading}}</h3>
+        {{with $t.text}}<p{{editable $h "tour" $t._key "text"}}>{{inline .}}</p>{{end}}
+        {{with lines $t.points}}<ul{{editable $h "tour" $t._key "points"}}>{{range .}}<li>{{inline .}}</li>{{end}}</ul>{{end}}
+      </div>
+      {{template "partials.shot" (dict "Light" $t.image_light "Dark" $t.image_dark "Class" "shot" "Sizes" "(min-width: 1240px) 680px, (min-width: 900px) 56vw, 92vw" "Lazy" true)}}
+    </div>
+    {{end}}
+  </section>
+  {{end}}
+
+  {{if $h.code_heading}}
+  <section class="band" aria-labelledby="code-title">
+    <div class="wrap">
+      <div class="section-head">
+        {{with $h.code_kicker}}<span class="kicker"{{editable $h "code_kicker"}}>{{.}}</span>{{end}}
+        <h2 id="code-title"{{editable $h "code_heading"}}>{{$h.code_heading}}</h2>
+        {{with $h.code_intro}}<p{{editable $h "code_intro"}}>{{.}}</p>{{end}}
+      </div>
+      <div class="code-grid">
+        <div{{editable $h "code_sample"}}>{{.Code}}</div>
+        {{with records $h.gives}}
+        <ul class="gives"{{editable $h "gives"}}>
+          {{range .}}<li>{{if .is_code}}<code>{{.label}}</code>{{else}}<strong>{{.label}}</strong>{{end}}{{with .text}}<span>{{.}}</span>{{end}}</li>{{end}}
+        </ul>
+        {{end}}
+      </div>
+    </div>
+  </section>
+  {{end}}
+
+  {{if or .Lead .Starters}}
+  <section id="starters" class="starters wrap" aria-labelledby="starters-title">
+    <div class="section-head">
+      {{with $h.starters_kicker}}<span class="kicker"{{editable $h "starters_kicker"}}>{{.}}</span>{{end}}
+      <h2 id="starters-title"{{editable $h "starters_heading"}}>{{$h.starters_heading}}</h2>
+      {{with $h.starters_intro}}<p{{editable $h "starters_intro"}}>{{.}}</p>{{end}}
+    </div>
+    {{with .Lead}}
+    <article class="lead">
+      {{with media .image}}<img loading="lazy" decoding="async" src="{{local .URL}}" width="{{.Width}}" height="{{.Height}}" sizes="(min-width: 1240px) 660px, (min-width: 900px) 55vw, 92vw" srcset="{{with .Card}}{{local .}} 720w, {{end}}{{local .URL}} {{.Width}}w" alt="{{.Alt}}">{{end}}
+      <div>
+        <h3><a href="/starters#{{.slug}}">{{.title}}</a></h3>
+        <p>{{.summary}}</p>
+        {{with .command}}<code>{{.}}</code>{{end}}
+      </div>
+    </article>
+    {{end}}
+    <div class="starter-grid">
+      {{range .Starters}}
+      <article class="starter">
+        {{with media .image}}<img loading="lazy" decoding="async" src="{{local .URL}}" width="{{.Width}}" height="{{.Height}}" sizes="(min-width: 1240px) 560px, (min-width: 768px) 45vw, 92vw" srcset="{{with .Card}}{{local .}} 720w, {{end}}{{local .URL}} {{.Width}}w" alt="{{.Alt}}">{{end}}
+        <h3><a href="/starters#{{.slug}}">{{.title}}</a></h3>
+        <p>{{.summary}}</p>
+        {{with .command}}<code>{{.}}</code>{{end}}
+      </article>
+      {{end}}
+    </div>
+  </section>
+  {{end}}
+
+  {{with records $h.facts}}
+  <section class="facts wrap" aria-labelledby="facts-title">
+    <h2 id="facts-title" class="visually-hidden">{{$h.title}}</h2>
+    <ul class="fact-list"{{editable $h "facts"}}>
+      {{range .}}<li><h3>{{.title}}</h3>{{with .text}}<p>{{.}}</p>{{end}}</li>{{end}}
+    </ul>
+  </section>
+  {{end}}
+
+  {{if or $h.start_heading $h.steps $h.beta}}
+  <section id="start" class="start" aria-labelledby="start-title">
+    <div class="narrow">
+      <div class="section-head">
+        {{with $h.start_kicker}}<span class="kicker"{{editable $h "start_kicker"}}>{{.}}</span>{{end}}
+        <h2 id="start-title"{{editable $h "start_heading"}}>{{$h.start_heading}}</h2>
+        {{with $h.start_intro}}<p{{editable $h "start_intro"}}>{{.}}</p>{{end}}
+      </div>
+      {{with records $h.steps}}
+      <ol class="steps"{{editable $h "steps"}}>
+        {{range .}}
+        <li><p>{{.label}}</p>{{with .command}}<div class="cmd"><code>{{.}}</code><button class="copy" type="button" hidden>{{copyicon}}<span>{{str "copy"}}</span><span class="visually-hidden"> {{str "copy_code"}}</span></button></div>{{end}}{{with .note}}<p class="note">{{.}}</p>{{end}}</li>
+        {{end}}
+      </ol>
+      {{end}}
+      {{with $h.beta}}<div id="beta" class="beta" role="note"{{editable $h "beta"}}>{{richtext .}}</div>{{end}}
+    </div>
+  </section>
+  {{end}}
+</main>
+{{- end -}}

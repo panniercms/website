@@ -1,0 +1,32 @@
+{{/* Search results: sections of the guides, best first. site.js updates
+     the list as one types in the box above it. */}}
+{{template "layout" .}}
+{{define "bodyclass"}}docs{{end}}
+
+{{- define "content" -}}
+<div class="layout layout-wide">
+  {{template "partials.docs" (dict "P" . "Current" "")}}
+  <main id="main" class="article">
+    <div class="doc">
+      <h1>{{str "search_title"}}</h1>
+      <p class="lede">{{str "search_intro"}}</p>
+    </div>
+    <div class="search-page" data-search-page>
+      {{template "partials.search" (dict "ID" "page" "Query" .Query)}}
+      <div class="results" data-results>
+        {{if .Query}}
+        <p class="found" role="status">{{.Found}}</p>
+        {{with .Answer.Corrected}}<p class="corrected">{{str "corrected" "query" .}}</p>{{end}}
+        {{with .Answer.Results}}
+        <ol class="result-list">
+          {{range .}}
+          <li><a href="{{.URL}}"><span class="where">{{.Guide}}{{with .Section}} <span aria-hidden="true">›</span> {{.}}{{end}}</span>{{with .Snippet}}<span class="snippet">{{snippet .}}</span>{{end}}</a></li>
+          {{end}}
+        </ol>
+        {{end}}
+        {{end}}
+      </div>
+    </div>
+  </main>
+</div>
+{{- end -}}

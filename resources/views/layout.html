@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+{{/* Title, description, canonical link, Open Graph and structured data,
+     from the page's metadata (Pannier's seo view function). */}}
+{{seo .SEO}}
+{{with .JSONLD}}{{jsonld .}}{{end}}
+<link rel="icon" href="{{asset "img/icon.svg"}}" type="image/svg+xml">
+<link rel="preload" href="{{asset "fonts/inter-latin-wght-normal.woff2"}}" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="{{asset "css/site.css"}}">
+<script src="{{asset "js/site.js"}}" defer></script>
+</head>
+<body class="{{block "bodyclass" .}}{{end}}" data-copied="{{str "copied"}}" data-copied-notice="{{str "copied_notice"}}" data-searching="{{str "searching"}}" data-see-all="{{str "see_all"}}">
+<a class="skip" href="#main">{{str "skip_to_content"}}</a>
+<header class="top">
+  <div class="bar">
+    {{template "partials.logo" (dict "Label" (str "home_link") "Height" 24)}}
+    {{if eq .Section "guides"}}<a class="section-link" href="/guides">{{str "guides"}}</a>{{end}}
+    <nav class="primary" aria-label="{{str "menu"}}">
+      <ul>
+        {{- range menu "main"}}
+        <li><a href="{{local .URL}}"{{if .Current}} aria-current="page"{{else if $.InSection (local .URL)}} aria-current="true"{{end}}{{if .NewTab}} target="_blank" rel="noopener"{{end}}>{{.Label}}</a></li>
+        {{- end}}
+      </ul>
+    </nav>
+  </div>
+</header>
+{{if .Preview}}<p class="notice">{{str "preview_notice"}}</p>{{end}}
+{{block "content" .}}{{end}}
+<footer class="foot">
+  <div class="bar">
+    <div class="foot-brand">
+      {{template "partials.logo" (dict "Label" (str "home_link") "Height" 20)}}
+      {{with .Settings.tagline}}<p>{{.}}</p>{{end}}
+    </div>
+    {{with menu "footer"}}
+    <nav aria-label="{{str "footer_menu"}}">
+      <ul>
+        {{range .}}<li><a href="{{local .URL}}"{{if .Current}} aria-current="page"{{end}}>{{.Label}}</a></li>{{end}}
+      </ul>
+    </nav>
+    {{end}}
+  </div>
+  <div class="bar foot-legal">
+    <p>{{str "beta_line" "version" .Library.Version}}</p>
+    {{with .Settings.footer}}<p>{{.}}</p>{{end}}
+  </div>
+</footer>
+<p class="visually-hidden" aria-live="polite" data-live></p>
+</body>
+</html>
