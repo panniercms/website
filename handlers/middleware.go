@@ -28,28 +28,7 @@ func Middleware(m *laravel.Middleware, cfg *config.Config) {
 	}
 	m.Web.Prepend(visitorPages{})
 	m.Web.Append(pageHeaders{})
-	m.Global.Append(mediaCache{})
 	m.Global.Append(compress{})
-}
-
-// mediaCache lets browsers keep the media library's files for a day.
-// Pannier serves them with Last-Modified only; a file is stored under a
-// new name when it is uploaded, so its address does not change content.
-// Variants keep Pannier's own year-long header.
-type mediaCache struct{}
-
-func (mediaCache) Handle(r *web.Request, next web.Next) *web.Response {
-	res := next(r)
-	if res == nil || !strings.HasPrefix(r.URL.Path, "/storage/media/") || res.Status > 299 {
-		return res
-	}
-	if res.Header == nil {
-		res.Header = http.Header{}
-	}
-	if res.Header.Get("Cache-Control") == "" {
-		res.Header.Set("Cache-Control", "public, max-age=86400")
-	}
-	return res
 }
 
 // private reports whether a path is the admin's or Pannier's own, which

@@ -3,7 +3,7 @@ module panniercms.com/site
 go 1.27.4
 
 require (
-	github.com/panniercms/pannier v0.6.0
+	github.com/panniercms/pannier v0.6.1
 	github.com/yuin/goldmark v1.8.7
 	go.laravel.com v0.5.0
 	golang.org/x/image v0.48.0

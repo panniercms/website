@@ -16,9 +16,20 @@ import (
 	"panniercms.com/site/tests"
 )
 
+// library is the guides, and the newest release in their changelog.
+func library(t *testing.T) (*guides.Library, string) {
+	t.Helper()
+	lib, err := guides.Load()
+	if err != nil {
+		t.Fatal(err)
+	}
+	return lib, lib.Releases[0].Version
+}
+
 // Every page answers, with its content from the seed and the guides.
 func TestEveryPageAnswers(t *testing.T) {
 	client := tests.Seeded(t)
+	lib, latest := library(t)
 	for _, c := range []struct {
 		path   string
 		status int
@@ -37,7 +48,7 @@ func TestEveryPageAnswers(t *testing.T) {
 		{"/guides/forms", 200, []string{
 			"<title>Forms · Pannier CMS</title>", "<h1>Forms</h1>", `<h2 id="turning-forms-on">`,
 			`aria-current="page">Forms</a>`, `rel="prev"`, `rel="next"`, "On this page",
-			"https://github.com/panniercms/pannier/blob/v0.6.0/docs/forms.md", `"@type":"TechArticle"`, `"@type":"BreadcrumbList"`,
+			"https://github.com/panniercms/pannier/blob/" + lib.Source.Version + "/docs/forms.md", `"@type":"TechArticle"`, `"@type":"BreadcrumbList"`,
 			`<link rel="canonical" href="http://example.com/guides/forms">`,
 		}},
 		{"/guides/security/passkeys", 200, []string{"<h1>Passkeys</h1>"}},
@@ -45,7 +56,7 @@ func TestEveryPageAnswers(t *testing.T) {
 		{"/guides/search?q=passkey", 200, []string{`class="result-list"`, "Passkeys", "<mark>", `<meta name="robots" content="noindex`}},
 		{"/guides/search?q=uplaod", 200, []string{"these are for “upload”", "The media library"}},
 		{"/guides/search", 200, []string{"<h1>Search</h1>"}},
-		{"/changelog", 200, []string{"<h1>Changelog</h1>", "Pannier 0.6.0", `href="/changelog/0.5.0"`}},
+		{"/changelog", 200, []string{"<h1>Changelog</h1>", "Pannier " + latest, `href="/changelog/0.5.0"`}},
 		{"/changelog/0.5.0", 200, []string{"<h1>Pannier 0.5.0</h1>", "Released on 2026-12-20."}},
 		{"/starters", 200, []string{"<h1>Starters</h1>", `id="fernhallow"`, "pannier-new mysite --starter journal", `"@type":"ItemList"`}},
 		{"/about", 200, []string{"<h1>About</h1>", "an open-source project", "Apache License 2.0"}},
@@ -212,14 +223,15 @@ func TestSitemapAndRobots(t *testing.T) {
 // Old addresses lead to the guides.
 func TestRedirects(t *testing.T) {
 	client := tests.Seeded(t)
+	_, latest := library(t)
 	for from, to := range map[string]string{
-		"/docs":              "/guides",
-		"/docs/forms.md":     "/guides/forms",
-		"/docs/security/csp": "/guides/security/csp",
-		"/guides/forms.md":   "/guides/forms",
-		"/CHANGELOG.md":      "/changelog",
-		"/changelog/0.6.0":   "/changelog",
-		"/favicon.ico":       "/assets/img/icon.svg",
+		"/docs":                "/guides",
+		"/docs/forms.md":       "/guides/forms",
+		"/docs/security/csp":   "/guides/security/csp",
+		"/guides/forms.md":     "/guides/forms",
+		"/CHANGELOG.md":        "/changelog",
+		"/changelog/" + latest: "/changelog",
+		"/favicon.ico":         "/assets/img/icon.svg",
 	} {
 		res := client.NewBrowser().WithoutRedirects().Get(from)
 		if loc := res.Header.Get("Location"); res.Status < 300 || res.Status > 399 || !strings.Contains(loc, to) {

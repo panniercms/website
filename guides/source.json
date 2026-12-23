@@ -1,7 +1,7 @@
 {
-  "version": "v0.6.0",
-  "from": "checkout v0.6.0-1-gdb881032",
-  "copied": "2026-12-22",
+  "version": "v0.6.1",
+  "from": "module github.com/panniercms/pannier@v0.6.1",
+  "copied": "2026-12-23",
   "files": [
     "CHANGELOG.md",
     "accessibility.md",
@@ -19,6 +19,7 @@
     "comments.md",
     "dashboard.md",
     "duplicating.md",
+    "first-site.md",
     "forms.md",
     "hooks.md",
     "images/editor-dark.webp",

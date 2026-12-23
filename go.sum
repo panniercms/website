@@ -122,8 +122,8 @@ github.com/modelcontextprotocol/go-sdk v1.8.0 h1:KIvahhYqwtbeniWVPs3TcXEA7b8jEtw
 github.com/modelcontextprotocol/go-sdk v1.8.0/go.mod h1:dL7u98E/zjJTGzEq+j30jQ8K2k1mb6LeAH4inEcSGts=
 github.com/ncruces/go-strftime v1.1.0 h1:vtPmPWMkb539RGV9WpWT9EwJGvrOCKvMNI4obWL47Hk=
 github.com/ncruces/go-strftime v1.1.0/go.mod h1:yVaq7iwCN09vHRrKBrrflXT0M9tTMG2KmZ9Fj7xeG/g=
-github.com/panniercms/pannier v0.6.0 h1:jW+t0UwFbOKbsc5QRK8DptKmKRDtKXCNrRD2SAz+fQE=
-github.com/panniercms/pannier v0.6.0/go.mod h1:kmrPoza7dmeMbCcJ7DapWGlHgT0JQS5pX2NnyC2SayQ=
+github.com/panniercms/pannier v0.6.1 h1:dlbA1G75MGx0XEwIyoh1LI3TFwO287xFqy+bffLOk7s=
+github.com/panniercms/pannier v0.6.1/go.mod h1:kmrPoza7dmeMbCcJ7DapWGlHgT0JQS5pX2NnyC2SayQ=
 github.com/pb33f/ordered-map/v2 v2.3.1 h1:5319HDO0aw4DA4gzi+zv4FXU9UlSs3xGZ40wcP1nBjY=
 github.com/pb33f/ordered-map/v2 v2.3.1/go.mod h1:qxFQgd0PkVUtOMCkTapqotNgzRhMPL7VvaHKbd1HnmQ=
 github.com/philhofer/fwd v1.2.0 h1:e6DnBTl7vGY+Gz322/ASL4Gyp1FspeMvx1RNDoToZuM=

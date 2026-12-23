@@ -1,7 +1,7 @@
 # panniercms.com
 
 The website of [Pannier](https://github.com/panniercms/pannier), built with Pannier
-v0.6.0 as any site would be: it depends on the release from the Go module proxy, with no
+v0.6.1 as any site would be: it depends on the release from the Go module proxy, with no
 `replace`. The home page, the starters, About and Privacy, the menus and every phrase of
 the templates are content in Pannier's admin; the guides and the changelog are Pannier's
 own Markdown, copied into `guides/` and rendered by the site.
@@ -63,9 +63,7 @@ go test ./...                  # every guide grouped, every link and anchor, the
 `site:guides` writes `guides/source.json`, which says which version the guides are; links to
 ADRs, source and other files go to GitHub at that version. A guide Pannier added fails
 `TestEveryGuideIsGrouped` until `guides/groups.go` says where it goes. `--from <checkout>`
-copies from a Pannier checkout instead, which is what this copy is (`v0.6.0-1-gdb881032`),
-since `collections.md` and `application.md` came after v0.6.0; `guides/first-site.md` is the
-site's own until Pannier's docs have it. Commit `guides/`, which is embedded in the binary.
+copies from a Pannier checkout instead. Commit `guides/`, which is embedded in the binary.
 
 ## Checks
 
