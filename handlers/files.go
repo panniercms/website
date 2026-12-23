@@ -147,6 +147,13 @@ func indexed(r *web.Request) bool {
 // (content.Pannier's Site.Routes).
 var routed = []string{"home", "pages"}
 
+// sitemapStyle makes a sitemap readable to a person who opens it: without a
+// stylesheet Safari runs the addresses together, and the site's policy keeps
+// Chrome's own out. Search engines pass over it.
+func sitemapStyle() string {
+	return `<?xml-stylesheet type="text/css" href="` + AssetURL("css/sitemap.css") + `"?>` + "\n"
+}
+
 // SitemapIndex replaces Pannier's /sitemap.xml with an index that also
 // lists the site's own pages (/sitemap-site.xml): the guides, the
 // changelog and the starters, which are not records. Pannier cannot list
@@ -155,7 +162,7 @@ var routed = []string{"home", "pages"}
 func SitemapIndex(r *web.Request) *web.Response {
 	root := r.Root()
 	var b bytes.Buffer
-	b.WriteString(xml.Header + `<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">` + "\n")
+	b.WriteString(xml.Header + sitemapStyle() + `<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">` + "\n")
 	for _, name := range append(routed, "") {
 		loc := root + "/sitemaps/" + name + ".xml"
 		if name == "" {
@@ -184,7 +191,7 @@ func SiteSitemap(r *web.Request) *web.Response {
 		paths = append(paths, "/changelog/"+rel.Version)
 	}
 	var b bytes.Buffer
-	b.WriteString(xml.Header + `<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">` + "\n")
+	b.WriteString(xml.Header + sitemapStyle() + `<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">` + "\n")
 	for _, p := range paths {
 		b.WriteString("<url><loc>")
 		_ = xml.EscapeText(&b, []byte(root+p))

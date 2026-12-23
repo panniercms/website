@@ -19,6 +19,7 @@ var Strings = sitestrings.Collection(
 		schema.Help("At the foot of every page. {version} is the version the guides are for.")),
 	sitestrings.String("copy", "Copy", schema.Section("Every page"), schema.Help("The button beside a command or code.")),
 	sitestrings.String("copy_code", "the code", schema.Section("Every page"), schema.Help("After “Copy”, for screen readers: what it copies.")),
+	sitestrings.String("try_demo", "Try the live demo", schema.Section("Home page"), schema.Help("The button that leads to the demo, when the home page has its address.")),
 	sitestrings.String("copied", "Copied", schema.Section("Every page"), schema.Help("The button's word for a moment after a click.")),
 	sitestrings.String("copied_notice", "Copied to the clipboard.", schema.Section("Every page"), schema.Help("What screen readers say after a copy.")),
 	sitestrings.String("breadcrumb", "Breadcrumb", schema.Section("Every page"), schema.Help("The name screen readers give the links above a guide's title.")),

@@ -52,6 +52,7 @@ var Home = &schema.Collection{
 		schema.Text("heading", schema.Required, schema.Max(80), schema.Section("Top")),
 		schema.LongText("lede", schema.Label("Introduction"), schema.Max(300), schema.Section("Top"), schema.Help("What Pannier is, in two sentences.")),
 		schema.Text("command", schema.Max(200), schema.Section("Top"), schema.Help("The command people copy to start, shown under the introduction.")),
+		schema.URL("demo", schema.Label("Live demo"), schema.Section("Top"), schema.Help("The demo's address. A “Try the live demo” button leads there; empty shows none.")),
 
 		schema.Media("shot_light", schema.Label("Picture of the admin, light"), schema.Accept("image/*"), schema.UploadFolder("Home"), schema.Section("The big picture"),
 			schema.Help("The admin as it looks in the light theme, about 1800 by 1125 pixels.")),

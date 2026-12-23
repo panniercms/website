@@ -220,6 +220,33 @@ func TestSitemapAndRobots(t *testing.T) {
 	}
 }
 
+// A sitemap opened in a browser has a stylesheet, which the site serves.
+func TestSitemapsAreReadable(t *testing.T) {
+	client := tests.Seeded(t)
+	style := regexp.MustCompile(`<\?xml-stylesheet type="text/css" href="(/assets/css/sitemap\.css\?v=[0-9a-f]+)"\?>`)
+	for _, path := range []string{"/sitemap.xml", "/sitemap-site.xml"} {
+		m := style.FindStringSubmatch(client.Get(path).AssertOK().Body)
+		if m == nil {
+			t.Fatalf("%s has no stylesheet", path)
+		}
+		client.Get(m[1]).AssertOK().AssertHeader("Content-Type", "text/css; charset=utf-8")
+	}
+}
+
+// The button to the demo is there once the home page has the demo's address.
+func TestTheDemoButton(t *testing.T) {
+	client := tests.Seeded(t)
+	if strings.Contains(client.Get("/").Body, "Try the live demo") {
+		t.Error("a button without an address")
+	}
+	for _, table := range []string{"home", "home__published"} {
+		if _, err := db.Table(table).Update(client.Context(), db.Values{"demo": "https://demo.example.com/demo"}); err != nil {
+			t.Fatal(err)
+		}
+	}
+	client.Get("/").AssertSee(`<a class="btn btn-primary" href="https://demo.example.com/demo">Try the live demo</a>`)
+}
+
 // Old addresses lead to the guides.
 func TestRedirects(t *testing.T) {
 	client := tests.Seeded(t)

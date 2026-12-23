@@ -12,9 +12,10 @@
     {{with $h.badge_text}}<a class="eyebrow" href="#beta"{{editable $h "badge_text"}}>{{with $h.badge}}<b>{{.}}</b> {{end}}{{.}}</a>{{end}}
     <h1{{editable $h "heading"}}>{{$h.heading}}</h1>
     {{with $h.lede}}<p class="lede"{{editable $h "lede"}}>{{.}}</p>{{end}}
-    {{with $h.command}}
+    {{if or $h.command $h.demo}}
     <div class="actions">
-      <div class="cmd"{{editable $h "command"}}><code>{{.}}</code><button class="copy" type="button" hidden>{{copyicon}}<span>{{str "copy"}}</span><span class="visually-hidden"> {{str "copy_code"}}</span></button></div>
+      {{with $h.demo}}<a class="btn btn-primary" href="{{.}}"{{editable $h "demo"}}>{{str "try_demo"}}</a>{{end}}
+      {{with $h.command}}<div class="cmd"{{editable $h "command"}}><code>{{.}}</code><button class="copy" type="button" hidden>{{copyicon}}<span>{{str "copy"}}</span><span class="visually-hidden"> {{str "copy_code"}}</span></button></div>{{end}}
     </div>
     {{end}}
   </div>
