@@ -172,6 +172,8 @@ var Pannier = pannier.MustNew(pannier.Config{
 		},
 	},
 	// The site's own content (ADR 0055): words and pictures an editor
-	// changes in the admin, loaded once by `go run . pannier:seed`.
+	// changes in the admin, loaded by `go run . pannier:seed`. The
+	// container runs it at every start: it brings in what changed in
+	// seed/ and leaves every record an editor changed or deleted alone.
 	Seeds: []pannier.Seed{{Name: "site", Files: seed.Files, Own: true}},
 })

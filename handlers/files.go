@@ -124,6 +124,12 @@ func Favicon(r *web.Request) *web.Response {
 	return web.Redirect(AssetURL("img/icon.svg")).WithStatus(http.StatusMovedPermanently)
 }
 
+// TouchIcon serves the icon to phones that ask for /apple-touch-icon.png
+// without reading the page's link to it.
+func TouchIcon(r *web.Request) *web.Response {
+	return web.Redirect(AssetURL("img/apple-touch-icon.png")).WithStatus(http.StatusMovedPermanently)
+}
+
 // etagOf is a strong ETag of a body.
 func etagOf(body []byte) string {
 	sum := sha256.Sum256(body)

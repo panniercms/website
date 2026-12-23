@@ -5,6 +5,7 @@
     "title": "About",
     "slug": "about",
     "summary": "What Pannier is, its licence, and who makes it.",
+    "seo_description": "Pannier is an open-source CMS for sites, data and applications, in one Go binary: where it stands, its licence and who makes it.",
     "body": "@about.md"
   },
   {

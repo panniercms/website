@@ -41,4 +41,5 @@ func Bare(route *routing.Router, cfg *config.Config) {
 	route.Get("/guides/search.json", handlers.SearchJSON).Name("guides.search.json")
 	route.Get("/sitemap-site.xml", handlers.SiteSitemap).Name("sitemap.site")
 	route.Get("/favicon.ico", handlers.Favicon).Name("favicon")
+	route.Get("/apple-touch-icon.png", handlers.TouchIcon).Name("touch-icon")
 }

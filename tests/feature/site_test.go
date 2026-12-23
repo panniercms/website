@@ -1,6 +1,8 @@
 package feature_test
 
 import (
+	"encoding/json"
+	"html"
 	"net/http"
 	"regexp"
 	"strings"
@@ -23,17 +25,17 @@ func TestEveryPageAnswers(t *testing.T) {
 		want   []string
 	}{
 		{"/", 200, []string{
-			"<title>Pannier: content in Go, an admin for people</title>",
+			"<title>Pannier CMS: open-source CMS and data platform in Go</title>",
 			"Content in Go. An admin for people.", "<b>Beta</b> Pannier 0.6, on Laravel Go",
 			"Made for the people who write, book and publish.", "Every file in one library.",
 			`<span class="k">var</span> Articles = &amp;schema.Collection{`, "Twelve lines of Go.",
 			"Fernhallow, a guesthouse that takes bookings", "Studio, a small business", "Journal, a magazine",
 			"Everything is free", "A site of your own in two commands.", `id="beta"`,
-			`"@type":"SoftwareSourceCode"`, `"@type":"WebSite"`, `.webp 1800w"`, `media="(prefers-color-scheme: dark)"`,
+			`"@type":"SoftwareSourceCode"`, `"@type":"WebSite"`, `.jpg 720w, `, `.jpg 1200w, `, `.webp 1800w"`, `media="(prefers-color-scheme: dark)"`,
 		}},
 		{"/guides", 200, []string{"<h1>Guides</h1>", `href="/guides/first-site"`, `id="security"`, "Search engines"}},
 		{"/guides/forms", 200, []string{
-			"<title>Forms · Pannier</title>", "<h1>Forms</h1>", `<h2 id="turning-forms-on">`,
+			"<title>Forms · Pannier CMS</title>", "<h1>Forms</h1>", `<h2 id="turning-forms-on">`,
 			`aria-current="page">Forms</a>`, `rel="prev"`, `rel="next"`, "On this page",
 			"https://github.com/panniercms/pannier/blob/v0.6.0/docs/forms.md", `"@type":"TechArticle"`, `"@type":"BreadcrumbList"`,
 			`<link rel="canonical" href="http://example.com/guides/forms">`,
@@ -59,6 +61,64 @@ func TestEveryPageAnswers(t *testing.T) {
 		for _, w := range c.want {
 			if !strings.Contains(res.Body, w) {
 				t.Errorf("%s: missing %s", c.path, w)
+			}
+		}
+	}
+}
+
+var (
+	titleTag    = regexp.MustCompile(`<title>(.*?)</title>`)
+	description = regexp.MustCompile(`<meta name="description" content="(.*?)">`)
+	structured  = regexp.MustCompile(`(?s)<script type="application/ld\+json"[^>]*>(.*?)</script>`)
+)
+
+// Every page in the sitemaps has a title and a description of its own, of a
+// length search results show, one heading, its own address as canonical, a
+// picture for shared links, and structured data a search engine can read.
+func TestEveryPageIsReadyForSearchEngines(t *testing.T) {
+	client := tests.Seeded(t)
+	loc := regexp.MustCompile(`<loc>http://example.com(.*?)</loc>`)
+	var paths []string
+	for _, sitemap := range loc.FindAllStringSubmatch(client.Get("/sitemap.xml").Body, -1) {
+		for _, page := range loc.FindAllStringSubmatch(client.Get(sitemap[1]).Body, -1) {
+			paths = append(paths, page[1])
+		}
+	}
+	if len(paths) < 50 {
+		t.Fatalf("the sitemaps list %d pages", len(paths))
+	}
+	titles, descriptions := map[string]string{}, map[string]string{}
+	for _, path := range paths {
+		body := client.NewBrowser().Get(path).Body
+		read := func(re *regexp.Regexp) string {
+			if m := re.FindStringSubmatch(body); m != nil {
+				return html.UnescapeString(m[1])
+			}
+			return ""
+		}
+		title, desc := read(titleTag), read(description)
+		if n := len([]rune(title)); n == 0 || n > 75 || !strings.Contains(title, "Pannier CMS") || titles[title] != "" {
+			t.Errorf("%s: title %q (also %q)", path, title, titles[title])
+		}
+		if n := len([]rune(desc)); n < 40 || n > 160 || descriptions[desc] != "" {
+			t.Errorf("%s: description of %d, %q (also %q)", path, n, desc, descriptions[desc])
+		}
+		titles[title], descriptions[desc] = path, path
+		if n := strings.Count(body, "<h1"); n != 1 {
+			t.Errorf("%s: %d h1", path, n)
+		}
+		if want := `<link rel="canonical" href="http://example.com` + path + `">`; !strings.Contains(body, want) {
+			t.Errorf("%s: missing %s", path, want)
+		}
+		if !strings.Contains(body, `<meta property="og:image" content="http`) {
+			t.Errorf("%s: no picture for shared links", path)
+		}
+		for _, m := range structured.FindAllStringSubmatch(body, -1) {
+			var data struct {
+				Graph []map[string]any `json:"@graph"`
+			}
+			if err := json.Unmarshal([]byte(m[1]), &data); err != nil {
+				t.Errorf("%s: structured data: %v", path, err)
 			}
 		}
 	}

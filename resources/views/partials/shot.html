@@ -3,7 +3,7 @@
      "Sizes" sizes "Lazy" bool "Edit" attribute) */}}
 {{- with media .Light}}{{$l := .}}
 <picture>
-  {{- with media $.Dark}}<source srcset="{{local .URL}} {{.Width}}w" sizes="{{$.Sizes}}" media="(prefers-color-scheme: dark)">{{end}}
-  <img class="{{$.Class}}" src="{{local $l.URL}}" srcset="{{local $l.URL}} {{$l.Width}}w" sizes="{{$.Sizes}}" width="{{$l.Width}}" height="{{$l.Height}}" alt="{{$l.Alt}}"{{if $.Lazy}} loading="lazy" decoding="async"{{else}} fetchpriority="high"{{end}}>
+  {{- with media $.Dark}}<source srcset="{{template "partials.srcset" .}}" sizes="{{$.Sizes}}" media="(prefers-color-scheme: dark)">{{end}}
+  <img class="{{$.Class}}" src="{{local $l.URL}}" srcset="{{template "partials.srcset" $l}}" sizes="{{$.Sizes}}" width="{{$l.Width}}" height="{{$l.Height}}" alt="{{$l.Alt}}"{{if $.Lazy}} loading="lazy" decoding="async"{{else}} fetchpriority="high"{{end}}>
 </picture>
 {{- end}}

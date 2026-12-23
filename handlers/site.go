@@ -135,7 +135,9 @@ func ViewFuncs(ctx context.Context) template.FuncMap {
 type Media struct {
 	URL, Alt      string
 	Width, Height int
-	Card          string // a smaller copy, for small screens
+	// Card and Content are smaller copies, 720 and 1200 pixels wide, for
+	// smaller screens; empty when the picture is no larger.
+	Card, Content string
 }
 
 // mediaOf reads an expanded media field, or returns nil.
@@ -151,13 +153,24 @@ func mediaOf(v any) *Media {
 	out := &Media{URL: u, Width: number(m["width"]), Height: number(m["height"])}
 	out.Alt, _ = m["alt"].(string)
 	if vs, ok := m["variants"].(map[string]any); ok {
-		if card, ok := vs["card"].(map[string]any); ok {
-			out.Card, _ = card["url"].(string)
-		} else if card, ok := vs["card"].(string); ok {
-			out.Card = card
+		if out.Width > 720 {
+			out.Card = variantURL(vs["card"])
+		}
+		if out.Width > 1200 {
+			out.Content = variantURL(vs["content"])
 		}
 	}
 	return out
+}
+
+// variantURL is a variant's address: a variant is an object with its size,
+// or the address alone.
+func variantURL(v any) string {
+	if m, ok := v.(map[string]any); ok {
+		v = m["url"]
+	}
+	u, _ := v.(string)
+	return u
 }
 
 func number(v any) int {

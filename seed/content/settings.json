@@ -1,7 +1,7 @@
 [
   {
     "_handle": "settings",
-    "site_name": "Pannier",
+    "site_name": "Pannier CMS",
     "tagline": "An open-source CMS for sites, data and applications, in one Go binary.",
     "repository": "https://github.com/panniercms/pannier",
     "footer": "Apache License 2.0",

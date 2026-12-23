@@ -7,8 +7,9 @@
 {{/* Title, description, canonical link, Open Graph and structured data,
      from the page's metadata (Pannier's seo view function). */}}
 {{seo .SEO}}
-{{with .JSONLD}}{{jsonld .}}{{end}}
+{{range .JSONLD}}{{jsonld .}}{{end}}
 <link rel="icon" href="{{asset "img/icon.svg"}}" type="image/svg+xml">
+<link rel="apple-touch-icon" href="{{asset "img/apple-touch-icon.png"}}">
 <link rel="preload" href="{{asset "fonts/inter-latin-wght-normal.woff2"}}" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{{asset "css/site.css"}}">
 <script src="{{asset "js/site.js"}}" defer></script>

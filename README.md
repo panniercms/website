@@ -93,8 +93,8 @@ binary holds everything the site serves; `/data` holds the SQLite database, the 
 library's files and the backups, so give it a volume.
 
 The container looks after itself (`scripts/start.sh`): on every start it updates the
-tables, on the first one it loads the site's content and creates the admin, and beside the
-site it runs the scheduler, which also makes a backup every night. Its health check asks
+tables and brings in what changed in `seed/` (what an editor changed in the admin always
+stays), on the first one it creates the admin, and beside the site it runs the scheduler, which also makes a backup every night. Its health check asks
 `/up`.
 
 | Variable | |

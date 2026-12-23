@@ -94,11 +94,15 @@ func Guide(r *web.Request) *web.Response {
 	return web.View("guide", data)
 }
 
-// describe shortens a guide's first paragraph to a search description.
+// describe shortens a guide's first paragraph to a search description:
+// the whole sentences that fit when they say enough, else a cut one.
 func describe(s string) string {
 	s = strings.Join(strings.Fields(s), " ")
 	if len([]rune(s)) <= 155 {
 		return s
+	}
+	if i := strings.LastIndex(string([]rune(s)[:156]), ". "); i >= 70 {
+		return s[:i+1]
 	}
 	cut := string([]rune(s)[:154])
 	if i := strings.LastIndexByte(cut, ' '); i > 0 {
