@@ -8,6 +8,45 @@ release may break the public API; a patch release never does. See
 
 ## Unreleased
 
+## [0.6.2] - 2026-12-23
+
+Starters: what changed in them since v0.6.1 is `git diff v0.6.1 v0.6.2 -- starters/`.
+
+Nothing to change in a site.
+
+### Fixed
+
+- **Loading a seed again no longer rewrites records in several languages.** An entry with two
+  or more `_locales` that name files (`"@about.fr.md"`) could count as changed when it was
+  not, and was written and published again. After the upgrade such an entry may be written
+  once more, then stays as it is; records an editor changed are still left alone.
+- **`pannier:seed --fresh` removes records that link forward.** One that an earlier entry of
+  the same seed points to was kept, as still in use; it is now tried again once the other is
+  gone.
+
+### Changed
+
+- **History gives every version a row of its own.** A publish used to be a line inside the
+  save it published, so the numbers seemed to skip from v5 to v7. It is now one line with its
+  number. **Live** marks the publish the site shows, and **Draft** the newest change until it
+  is published.
+
+### Starter sites
+
+- **Fernhallow House has a new look.** A photograph across the screen with the dates to book
+  under it, the owners' story, the rooms in their own colours, a day at the house, what is
+  included, what guests say, a map and questions; the rooms, pages and booking steps follow
+  it. The full calendar is on `/book`. The site serves two fonts of its own, and the
+  photographs were made for it.
+- **Its pages are made of sections** an editor adds, removes and orders
+  (`content/sections.go`): the home page, the rooms page, now a record too, and every other,
+  where they had fixed fields. Rooms have a `colour` and a second photograph.
+- **It is in English, French and German**, each at addresses of its own (`/fr/petit-dejeuner`),
+  with a language switcher. A booking keeps the guest's language: the steps, its page and its
+  emails are in it, with dates and prices written as the language writes them.
+
+  A site made from an earlier starter keeps what it has.
+
 ## [0.6.1] - 2026-12-23
 
 Starters: what changed in them since v0.6.0 is `git diff v0.6.0 v0.6.1 -- starters/`.

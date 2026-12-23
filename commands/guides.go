@@ -14,7 +14,7 @@ import (
 )
 
 // All lists the site's commands.
-var All = []laravel.Command{&Guides{}}
+var All = []laravel.Command{&Guides{}, &Pictures{}}
 
 // Guides copies Pannier's guides into guides/: run it after moving go.mod
 // to a new Pannier release, then commit guides/.

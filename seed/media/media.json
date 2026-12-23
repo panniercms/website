@@ -1,7 +1,7 @@
 [
   {
-    "file": "editor-light.webp",
-    "alt": "Pannier's admin, editing a guesthouse's room called Orchard: its slug, summary and description, with sleeps, beds and nightly rate beside them.",
+    "file": "editor-light-2.webp",
+    "alt": "Pannier's admin, editing a guesthouse's room called Orchard: its slug, summary and description, with sleeps, beds, nightly rate and colour beside them.",
     "folder": "Home",
     "title": "The editor, light",
     "licence": "Apache-2.0",
@@ -9,8 +9,8 @@
     "source": "A screenshot of the Fernhallow starter in Pannier 0.6"
   },
   {
-    "file": "editor-dark.webp",
-    "alt": "Pannier's admin, editing a guesthouse's room called Orchard: its slug, summary and description, with sleeps, beds and nightly rate beside them.",
+    "file": "editor-dark-2.webp",
+    "alt": "Pannier's admin, editing a guesthouse's room called Orchard: its slug, summary and description, with sleeps, beds, nightly rate and colour beside them.",
     "folder": "Home",
     "title": "The editor, dark",
     "licence": "Apache-2.0",
@@ -18,7 +18,7 @@
     "source": "A screenshot of the Fernhallow starter in Pannier 0.6"
   },
   {
-    "file": "site-phone.webp",
+    "file": "site-phone-2.webp",
     "alt": "The same room on the guesthouse's own site, on a phone.",
     "focal_point": {
       "x": 0.5,
@@ -31,8 +31,8 @@
     "source": "A screenshot of the Fernhallow starter in Pannier 0.6"
   },
   {
-    "file": "media-light.webp",
-    "alt": "The media library: a folder tree with House and Rooms, and a grid of ten photographs with their file names, types and sizes.",
+    "file": "media-light-2.webp",
+    "alt": "The media library: a folder tree with House, Pages and Rooms, and a grid of photographs with their file names, types and sizes.",
     "folder": "Home",
     "title": "The media library, light",
     "licence": "Apache-2.0",
@@ -40,8 +40,8 @@
     "source": "A screenshot of the Fernhallow starter in Pannier 0.6"
   },
   {
-    "file": "media-dark.webp",
-    "alt": "The media library: a folder tree with House and Rooms, and a grid of ten photographs with their file names, types and sizes.",
+    "file": "media-dark-2.webp",
+    "alt": "The media library: a folder tree with House, Pages and Rooms, and a grid of photographs with their file names, types and sizes.",
     "folder": "Home",
     "title": "The media library, dark",
     "licence": "Apache-2.0",
@@ -67,8 +67,8 @@
     "source": "A screenshot of the Fernhallow starter in Pannier 0.6"
   },
   {
-    "file": "starter-fernhallow.webp",
-    "alt": "Fernhallow House's home page: Stay a while by the river Ashe, a photograph of a thatched house, and the first step of booking a room.",
+    "file": "starter-fernhallow-2.webp",
+    "alt": "Fernhallow House's home page: Stay a while by the river Ashe, over a photograph of a thatched mill house, with the dates to book under it.",
     "folder": "Starters",
     "title": "Fernhallow",
     "licence": "Apache-2.0",

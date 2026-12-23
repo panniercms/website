@@ -10,9 +10,10 @@
     "heading": "Content in Go. An admin for people.",
     "lede": "Pannier is an open-source CMS and data platform. You define collections in Go; Pannier gives you the tables, a REST API, permissions and this admin, in one binary.",
     "command": "go run github.com/panniercms/pannier/cmd/pannier-new@latest mysite",
-    "shot_light": "editor-light.webp",
-    "shot_dark": "editor-dark.webp",
-    "phone": "site-phone.webp",
+    "demo": "https://demo.panniercms.com/demo",
+    "shot_light": "editor-light-2.webp",
+    "shot_dark": "editor-dark-2.webp",
+    "phone": "site-phone-2.webp",
     "picture_caption": "One binary, both sides: the room Orchard in the admin, and on the guesthouse's site. This is the Fernhallow starter in 0.6.",
     "admin_kicker": "The admin",
     "admin_heading": "Made for the people who write, book and publish.",
@@ -22,8 +23,8 @@
         "heading": "Every file in one library.",
         "text": "Images, video, audio and PDFs, in folders. Images get the sizes your templates ask for, cropped around the point you choose.",
         "points": "Alt text and captions in each language\nA file in use cannot be deleted by mistake\nServed by the API at `/api/v1/media`",
-        "image_light": "media-light.webp",
-        "image_dark": "media-dark.webp"
+        "image_light": "media-light-2.webp",
+        "image_dark": "media-dark-2.webp"
       },
       {
         "heading": "Not only pages: bookings, orders, anything with rules.",

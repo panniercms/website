@@ -14,6 +14,7 @@ site pannier:migrate -n
 # Brings in what is new in seed/. A record an editor has changed is kept as
 # it is, and one they deleted is not made again.
 site pannier:seed site --force
+site site:pictures || echo "The home page keeps its older pictures." >&2
 if [ -n "${SITE_ADMIN_EMAIL:-}" ] && [ ! -f /data/storage/.admin ]; then
     site pannier:user "$SITE_ADMIN_EMAIL" --role admin
     touch /data/storage/.admin

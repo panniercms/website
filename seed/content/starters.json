@@ -8,7 +8,7 @@
     "summary": "Guests choose dates and a room and pay a deposit, through a pretend provider until you connect yours. The house sees every stay on a timeline, and two guests never get the same night.",
     "body": "@fernhallow.md",
     "command": "pannier-new mysite --starter fernhallow",
-    "image": "starter-fernhallow.webp",
+    "image": "starter-fernhallow-2.webp",
     "lead": true,
     "position": 1
   },

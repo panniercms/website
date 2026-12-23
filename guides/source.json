@@ -1,6 +1,6 @@
 {
-  "version": "v0.6.1",
-  "from": "module github.com/panniercms/pannier@v0.6.1",
+  "version": "v0.6.2",
+  "from": "module github.com/panniercms/pannier@v0.6.2",
   "copied": "2026-12-23",
   "files": [
     "CHANGELOG.md",

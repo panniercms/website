@@ -233,18 +233,69 @@ func TestSitemapsAreReadable(t *testing.T) {
 	}
 }
 
-// The button to the demo is there once the home page has the demo's address.
+// The button to the demo is there while the home page has the demo's address.
 func TestTheDemoButton(t *testing.T) {
 	client := tests.Seeded(t)
-	if strings.Contains(client.Get("/").Body, "Try the live demo") {
-		t.Error("a button without an address")
-	}
+	client.Get("/").AssertSee(`<a class="btn btn-primary" href="https://demo.panniercms.com/demo">Try the live demo</a>`)
 	for _, table := range []string{"home", "home__published"} {
-		if _, err := db.Table(table).Update(client.Context(), db.Values{"demo": "https://demo.example.com/demo"}); err != nil {
+		if _, err := db.Table(table).Update(client.Context(), db.Values{"demo": nil}); err != nil {
 			t.Fatal(err)
 		}
 	}
-	client.Get("/").AssertSee(`<a class="btn btn-primary" href="https://demo.example.com/demo">Try the live demo</a>`)
+	if strings.Contains(client.Get("/").Body, "Try the live demo") {
+		t.Error("the button is there without an address")
+	}
+}
+
+// site:pictures puts the pictures taken again on a home page an editor has
+// changed, and leaves the rest of it as they made it.
+func TestTheNewerPicturesReachAnEditedHomePage(t *testing.T) {
+	client := tests.Seeded(t)
+	ctx := client.Context()
+	sys := pannier.From(ctx).System("Maria")
+	var older, newer struct {
+		SubjectID string `db:"subject_id"`
+	}
+	seeds := func() *db.Query { return db.Table("pannier_seeds").Select("subject_id").WhereEq("seed", "site") }
+	if err := seeds().WhereEq("handle", "timeline-light.webp").FirstInto(ctx, &older); err != nil {
+		t.Fatal(err)
+	}
+	if err := seeds().WhereEq("handle", "editor-light-2.webp").FirstInto(ctx, &newer); err != nil {
+		t.Fatal(err)
+	}
+	// The site as it was: the seed's older picture, on a page Maria changed.
+	if _, err := db.Table("pannier_seeds").WhereEq("handle", "timeline-light.webp").Update(ctx, db.Values{"handle": "editor-light.webp"}); err != nil {
+		t.Fatal(err)
+	}
+	home, err := sys.Single("home").Draft(true).Get(ctx)
+	if err != nil {
+		t.Fatal(err)
+	}
+	id := home["id"].(string)
+	if _, err := sys.Collection("home").Update(ctx, id, map[string]any{"heading": "Maria's heading.", "shot_light": older.SubjectID}); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := sys.Collection("home").Publish(ctx, id); err != nil {
+		t.Fatal(err)
+	}
+
+	client.Command("site:pictures").AssertSuccessful()
+	live, err := sys.Single("home").Get(ctx)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if live["shot_light"] != newer.SubjectID || live["heading"] != "Maria's heading." {
+		t.Errorf("the home page has the picture %v and the heading %v", live["shot_light"], live["heading"])
+	}
+	// Once is enough.
+	before, err := db.Table("pannier_versions").Count(ctx)
+	if err != nil {
+		t.Fatal(err)
+	}
+	client.Command("site:pictures").AssertSuccessful()
+	if after, _ := db.Table("pannier_versions").Count(ctx); after != before {
+		t.Errorf("a second run wrote %d versions", after-before)
+	}
 }
 
 // Old addresses lead to the guides.
