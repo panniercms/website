@@ -2,8 +2,10 @@ package commands
 
 import (
 	"context"
+	"encoding/json"
 	"maps"
 	"slices"
+	"strings"
 
 	"go.laravel.com/console"
 	"go.laravel.com/db"
@@ -22,15 +24,25 @@ var replaced = map[string]string{
 	"media-dark.webp":   "media-dark-2.webp",
 }
 
+// reworded are the seed's words that changed since: where a field still has
+// the old ones, exactly, it gets the new ones.
+var reworded = []struct{ field, from, to string }{
+	{"badge_text", "Pannier 0.6, on Laravel Go", "Pannier 0.7, on Laravel Go"},
+	{"beta", "Pannier is in beta (0.6).", "Pannier is in beta (0.7)."},
+	{"lede", "You define collections in Go; Pannier gives you the tables, a REST API, permissions and this admin, in one binary.",
+		"Define collections in Go and get the tables, a REST API, permissions and an admin, in one binary."},
+}
+
 // Pictures puts the pictures that were taken again on the home page where
-// it still shows the old ones. The seed leaves a home page someone edited
+// it still shows the old ones, and the seed's newer words where it still has
+// the old ones. The seed leaves a home page someone edited
 // alone, and this changes nothing else on it: another picture an editor
 // chose stays, and so does everything they wrote.
 type Pictures struct{}
 
 func (*Pictures) Name() string { return "site:pictures" }
 func (*Pictures) Description() string {
-	return "Show the seed's newer pictures on the home page, where it still shows the older ones"
+	return "Show the seed's newer pictures and words on the home page, where it still has the older ones"
 }
 
 func (*Pictures) Run(ctx context.Context, c *console.Console) error {
@@ -52,9 +64,6 @@ func (*Pictures) Run(ctx context.Context, c *console.Console) error {
 			newer[seeded[from]] = seeded[to]
 		}
 	}
-	if len(newer) == 0 {
-		return nil
-	}
 
 	sys := pannier.From(ctx).System("Site content")
 	page, err := sys.Collection("home").Draft(true).Limit(1).List(ctx)
@@ -72,6 +81,15 @@ func (*Pictures) Run(ctx context.Context, c *console.Console) error {
 	if swapped {
 		changed["tour"] = tour
 	}
+	for _, w := range reworded {
+		value, ok, err := reword(home[w.field], w.from, w.to)
+		if err != nil {
+			return err
+		}
+		if ok {
+			changed[w.field] = value
+		}
+	}
 	if len(changed) == 0 {
 		return nil
 	}
@@ -85,8 +103,27 @@ func (*Pictures) Run(ctx context.Context, c *console.Console) error {
 			return err
 		}
 	}
-	c.Successf("The home page shows the newer pictures: %v.", slices.Sorted(maps.Keys(changed)))
+	c.Successf("The home page has the seed's newer %v.", slices.Sorted(maps.Keys(changed)))
 	return nil
+}
+
+// reword replaces from with to in a field's text, plain or rich, and says
+// whether it was there.
+func reword(value any, from, to string) (any, bool, error) {
+	if s, ok := value.(string); ok {
+		return strings.Replace(s, from, to, 1), strings.Contains(s, from), nil
+	}
+	doc, err := json.Marshal(value)
+	if err != nil {
+		return nil, false, err
+	}
+	text := strings.Replace(string(doc), from, to, 1)
+	if text == string(doc) {
+		return value, false, nil
+	}
+	var out any
+	err = json.Unmarshal([]byte(text), &out)
+	return out, true, err
 }
 
 // swap gives the tour's items their newer pictures, and says whether any had
