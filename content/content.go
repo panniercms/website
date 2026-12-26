@@ -12,6 +12,7 @@ import (
 	"github.com/panniercms/pannier/seo"
 	"github.com/panniercms/pannier/store"
 
+	"panniercms.com/site/handlers"
 	"panniercms.com/site/samples"
 	"panniercms.com/site/seed"
 )
@@ -48,7 +49,7 @@ var Home = &schema.Collection{
 		schema.Text("title", schema.Required, schema.Max(120), schema.Help("The page's name in the admin, and its title in search results when the search title is empty.")),
 
 		schema.Text("badge", schema.Max(20), schema.Section("Top"), schema.Help("The word in the pill above the heading, such as “Beta”.")),
-		schema.Text("badge_text", schema.Label("Badge text"), schema.Max(80), schema.Section("Top"), schema.Help("The rest of the pill, such as “Pannier 0.6, on Laravel Go”. It leads to the note on the beta.")),
+		schema.Text("badge_text", schema.Label("Badge text"), schema.Max(80), schema.Section("Top"), schema.Help("The rest of the pill, such as “Pannier 0.7, on Laravel Go”. It leads to the note on the beta.")),
 		schema.Text("heading", schema.Required, schema.Max(80), schema.Section("Top")),
 		schema.LongText("lede", schema.Label("Introduction"), schema.Max(300), schema.Section("Top"), schema.Help("What Pannier is, in two sentences.")),
 		schema.Text("command", schema.Max(200), schema.Section("Top"), schema.Help("The command people copy to start, shown under the introduction.")),
@@ -171,6 +172,9 @@ var Pannier = pannier.MustNew(pannier.Config{
 			"home":  {Path: "/"},
 			"pages": {Path: "{_path}"},
 		},
+		// The guides, the starters and the changelog, in the sitemap and
+		// llms.txt beside the records.
+		Pages: handlers.SitePages,
 	},
 	// The site's own content (ADR 0055): words and pictures an editor
 	// changes in the admin, loaded by `go run . pannier:seed`. The

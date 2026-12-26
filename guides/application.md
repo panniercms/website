@@ -44,7 +44,7 @@ func main() {
 ```sh
 go mod init example.com/site
 go get github.com/panniercms/pannier@latest
-go get go.laravel.com@v0.5.0 && go mod tidy
+go get go.laravel.com@v0.6.0 && go mod tidy
 go run . key:generate          # writes .env with APP_KEY
 ```
 
@@ -117,18 +117,41 @@ as one address.
 ```go
 laravel.Options{
 	Middleware: func(m *laravel.Middleware, cfg *config.Config) {
-		m.Proxies = []string{"10.0.0.0/8", "172.16.0.0/12"} // the proxy's network
+		m.TrustedProxies = []string{"10.0.0.0/8", "172.16.0.0/12"} // the proxy's network
 	},
 }
 ```
 
 Name only networks where nobody but your proxy can reach the application. `"*"` trusts
 whoever connects: use it only when the application's port is not open to anyone else.
-`pannier:doctor` warns when `APP_URL` is https and no proxy is trusted.
+`pannier:doctor` warns when `APP_URL` is https and no proxy is trusted. The starters read the
+networks from `TRUSTED_PROXIES` ([deploy.md](deploy.md#what-to-set)).
 
 Laravel Go does not compress what it sends, so let the proxy do it: `encode zstd gzip` in
 Caddy, the `compress` middleware in Traefik, `gzip on` in nginx, or a CDN. A guide-length
 page is a quarter of its size compressed.
+
+## Cookies
+
+A visitor gets no cookie from a page that needs none, so a site that only shows content sets
+none at all. Laravel Go starts a session for every request and would send two with each page,
+`laravel_session` and `XSRF-TOKEN`; on a site Pannier renders (`Site.Routes` or `Site.Pages`),
+a page a visitor reads goes without them, and the session is not saved. It sends them when
+the page uses the session:
+
+- it has a form with the session's token ([Pannier's forms](forms.md), or `{{csrfField}}`): the
+  cookies protect the form and bring its messages back;
+- a handler put something in the session, such as a basket or a message for the next page, or
+  signed someone in.
+
+A browser that sent a session cookie, the admin, and requests other than GET and HEAD work as
+Laravel Go has them. The session's cookies are the only ones this concerns, not those your code
+or another company's script sets.
+
+If a script of yours reads the `XSRF-TOKEN` cookie to post from a page without a form, put the
+token in the page (`{{csrfToken}}`), or set `Site.VisitorSessions: true`, which sends both with
+every page again. On https, browsers since 2023 need neither: they say where a request comes
+from, and Laravel Go lets the site's own through.
 
 ## Extend it
 

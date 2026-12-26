@@ -8,6 +8,7 @@
      from the page's metadata (Pannier's seo view function). */}}
 {{seo .SEO}}
 {{range .JSONLD}}{{jsonld .}}{{end}}
+<link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" href="{{asset "img/icon.svg"}}" type="image/svg+xml">
 <link rel="apple-touch-icon" href="{{asset "img/apple-touch-icon.png"}}">
 <link rel="preload" href="{{asset "fonts/inter-latin-wght-normal.woff2"}}" as="font" type="font/woff2" crossorigin>
@@ -23,7 +24,7 @@
     <nav class="primary" aria-label="{{str "menu"}}">
       <ul>
         {{- range menu "main"}}
-        <li><a href="{{local .URL}}"{{if .Current}} aria-current="page"{{else if $.InSection (local .URL)}} aria-current="true"{{end}}{{if .NewTab}} target="_blank" rel="noopener"{{end}}>{{.Label}}</a></li>
+        <li><a href="{{local .URL}}"{{if .Current}} aria-current="page"{{else if .Active}} aria-current="true"{{end}}{{if .NewTab}} target="_blank" rel="noopener"{{end}}>{{.Label}}</a></li>
         {{- end}}
       </ul>
     </nav>

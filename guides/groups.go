@@ -20,7 +20,7 @@ var Groups = []Group{
 		"accessibility",
 	}},
 	{Title: "Run it", Guides: []string{
-		"system", "backups", "audit", "mail", "webhooks", "background",
+		"deploy", "system", "backups", "audit", "mail", "webhooks", "background",
 		"payments", "agents",
 	}},
 	{Title: "Security", Guides: []string{

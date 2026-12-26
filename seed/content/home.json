@@ -6,9 +6,9 @@
     "seo_title": "Pannier CMS: open-source CMS and data platform in Go",
     "seo_description": "Define your content in Go and get the database, REST API, permissions and a complete admin, in one program. Free and open source.",
     "badge": "Beta",
-    "badge_text": "Pannier 0.6, on Laravel Go",
+    "badge_text": "Pannier 0.7, on Laravel Go",
     "heading": "Content in Go. An admin for people.",
-    "lede": "Pannier is an open-source CMS and data platform. You define collections in Go; Pannier gives you the tables, a REST API, permissions and this admin, in one binary.",
+    "lede": "Pannier is an open-source CMS and data platform. Define collections in Go and get the tables, a REST API, permissions and an admin, in one binary.",
     "command": "go run github.com/panniercms/pannier/cmd/pannier-new@latest mysite",
     "demo": "https://demo.panniercms.com/demo",
     "shot_light": "editor-light-2.webp",
@@ -61,6 +61,6 @@
       {"label": "Make the site from a starter", "command": "go run github.com/panniercms/pannier/cmd/pannier-new@latest mysite"},
       {"label": "Run it", "command": "cd mysite && make dev", "note": "It loads the demo content, prints an admin's password once, and serves the site on localhost:8000, with the admin at /admin."}
     ],
-    "beta": "**Pannier is in beta (0.6).** It is built on Laravel Go, which is in beta too. While the version starts with 0, a minor release may break the public API: read the [changelog](/changelog) before you upgrade, and keep backups."
+    "beta": "**Pannier is in beta (0.7).** It is built on Laravel Go, which is in beta too. While the version starts with 0, a minor release may break the public API: read the [changelog](/changelog) before you upgrade, and keep backups."
   }
 ]

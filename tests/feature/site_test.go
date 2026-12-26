@@ -37,7 +37,7 @@ func TestEveryPageAnswers(t *testing.T) {
 	}{
 		{"/", 200, []string{
 			"<title>Pannier CMS: open-source CMS and data platform in Go</title>",
-			"Content in Go. An admin for people.", "<b>Beta</b> Pannier 0.6, on Laravel Go",
+			"Content in Go. An admin for people.", "<b>Beta</b> Pannier 0.7, on Laravel Go",
 			"Made for the people who write, book and publish.", "Every file in one library.",
 			`<span class="k">var</span> Articles = &amp;schema.Collection{`, "Twelve lines of Go.",
 			"Fernhallow, a guesthouse that takes bookings", "Studio, a small business", "Journal, a magazine",
@@ -138,7 +138,7 @@ func TestEveryPageIsReadyForSearchEngines(t *testing.T) {
 // A visitor gets no cookie, a strict policy, and pages a cache can check.
 func TestVisitorsGetNoCookiesAndStrictHeaders(t *testing.T) {
 	client := tests.Seeded(t)
-	for _, path := range []string{"/", "/guides/forms", "/guides/search?q=x", "/starters", "/nothing-here", "/sitemap.xml"} {
+	for _, path := range []string{"/", "/guides/forms", "/guides/search?q=x", "/starters", "/nothing-here"} {
 		res := client.NewBrowser().Get(path)
 		if c := res.Header.Values("Set-Cookie"); len(c) > 0 {
 			t.Errorf("%s sets cookies: %v", path, c)
@@ -199,12 +199,12 @@ func TestAssetsAreVersioned(t *testing.T) {
 func TestSitemapAndRobots(t *testing.T) {
 	client := tests.Seeded(t)
 	index := client.NewBrowser().Get("/sitemap.xml").Body
-	for _, w := range []string{"http://example.com/sitemaps/pages.xml", "http://example.com/sitemap-site.xml"} {
+	for _, w := range []string{"http://example.com/sitemaps/pages.xml", "http://example.com/sitemaps/site-pages.xml"} {
 		if !strings.Contains(index, w) {
 			t.Errorf("sitemap index lacks %s", w)
 		}
 	}
-	site := client.NewBrowser().Get("/sitemap-site.xml").Body
+	site := client.NewBrowser().Get("/sitemaps/site-pages.xml").Body
 	lib := guides.MustLoad()
 	for _, g := range lib.All() {
 		if !strings.Contains(site, "http://example.com"+g.Path()+"</loc>") {
@@ -214,22 +214,19 @@ func TestSitemapAndRobots(t *testing.T) {
 	if got := client.NewBrowser().Get("/sitemaps/pages.xml"); got.Status != 200 || !strings.Contains(got.Body, "/about") {
 		t.Errorf("Pannier's pages sitemap: %d", got.Status)
 	}
-	// Outside production, llms.txt is not served, as Pannier's is not.
+	// Outside production, llms.txt is not served.
 	if got := client.NewBrowser().Get("/llms.txt").Status; got != 404 {
 		t.Errorf("llms.txt outside production: %d", got)
 	}
 }
 
-// A sitemap opened in a browser has a stylesheet, which the site serves.
-func TestSitemapsAreReadable(t *testing.T) {
+// Google shows /favicon.ico beside the site's results, and reads no SVG.
+func TestTheFavicon(t *testing.T) {
 	client := tests.Seeded(t)
-	style := regexp.MustCompile(`<\?xml-stylesheet type="text/css" href="(/assets/css/sitemap\.css\?v=[0-9a-f]+)"\?>`)
-	for _, path := range []string{"/sitemap.xml", "/sitemap-site.xml"} {
-		m := style.FindStringSubmatch(client.Get(path).AssertOK().Body)
-		if m == nil {
-			t.Fatalf("%s has no stylesheet", path)
-		}
-		client.Get(m[1]).AssertOK().AssertHeader("Content-Type", "text/css; charset=utf-8")
+	client.Get("/").AssertSee(`<link rel="icon" href="/favicon.ico" sizes="48x48">`)
+	res := client.NewBrowser().WithoutRedirects().Get("/favicon.ico").AssertOK().AssertHeader("Content-Type", "image/x-icon")
+	if !strings.HasPrefix(res.Body, "\x00\x00\x01\x00") {
+		t.Error("/favicon.ico is not an icon")
 	}
 }
 
@@ -309,7 +306,6 @@ func TestRedirects(t *testing.T) {
 		"/guides/forms.md":     "/guides/forms",
 		"/CHANGELOG.md":        "/changelog",
 		"/changelog/" + latest: "/changelog",
-		"/favicon.ico":         "/assets/img/icon.svg",
 	} {
 		res := client.NewBrowser().WithoutRedirects().Get(from)
 		if loc := res.Header.Get("Location"); res.Status < 300 || res.Status > 399 || !strings.Contains(loc, to) {

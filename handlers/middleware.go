@@ -14,9 +14,8 @@ import (
 )
 
 // Middleware adds the site's two middlewares to Laravel Go's web group:
-// outermost, visitors get no cookies and pages get ETags; innermost, every
-// page gets its security headers, before Pannier's edit bar reads the
-// policy's nonce.
+// outermost, visitors' pages get ETags; innermost, every page gets its
+// security headers, before Pannier's edit bar reads the policy's nonce.
 //
 // In production the site runs in a container behind a TLS proxy on a private
 // network. Trusting that proxy's X-Forwarded-* headers is what makes the
@@ -24,9 +23,9 @@ import (
 // activity log the visitor's rather than the proxy's.
 func Middleware(m *laravel.Middleware, cfg *config.Config) {
 	if cfg.App.Env == "production" {
-		m.Proxies = []string{"127.0.0.0/8", "10.0.0.0/8", "172.16.0.0/12", "192.168.0.0/16", "::1", "fc00::/7"}
+		m.TrustedProxies = []string{"127.0.0.0/8", "10.0.0.0/8", "172.16.0.0/12", "192.168.0.0/16", "::1", "fc00::/7"}
 	}
-	m.Web.Prepend(visitorPages{})
+	m.Web.Prepend(checkedPages{})
 	m.Web.Append(pageHeaders{})
 	m.Global.Append(compress{})
 }
@@ -42,32 +41,21 @@ func private(path string) bool {
 	return false
 }
 
-// visitorPages keeps visitors free of cookies. Laravel Go's web group
-// starts a session and sets the session and XSRF-TOKEN cookies on every
-// response; the site's pages need neither for someone who is not signed
-// in. So a GET of a page from a browser that sent no cookie at all gets
-// none back: the session it was given is never kept. Someone signed in to
-// the admin sends their session cookie, and keeps everything as it was
-// (the edit bar, preview).
-//
-// A visitor's page also gets an ETag from its body and
+// checkedPages gives a visitor's page an ETag from its body and
 // Cache-Control: no-cache, so a browser or CDN asks again each time and
 // gets a 304 while the page is unchanged, and the new page as soon as a
-// deployment or an edit changes it.
-type visitorPages struct{}
+// deployment or an edit changes it. Someone signed in sends a cookie, and
+// gets pages as they are, with the edit bar. Visitors have none: Pannier
+// gives no cookie to a page that needs no session.
+type checkedPages struct{}
 
-func (visitorPages) Handle(r *web.Request, next web.Next) *web.Response {
+func (checkedPages) Handle(r *web.Request, next web.Next) *web.Response {
 	res := next(r)
 	if r.Method != http.MethodGet && r.Method != http.MethodHead || private(r.URL.Path) || len(r.Cookies()) > 0 {
 		return res
 	}
 	if res == nil {
 		return res
-	}
-	// Drop every cookie the response would set: an empty cookie is not
-	// written (Response.Cookies may be changed in place).
-	for i := range res.Cookies() {
-		res.Cookies()[i] = &http.Cookie{}
 	}
 	if res.Header == nil {
 		res.Header = http.Header{}

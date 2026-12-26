@@ -217,7 +217,7 @@ REST API (whose messages stay English), jobs, commands and the local API
 
 A hook that writes with the `ctx` it was given runs the hooks of that write too, in the
 same transaction. A hook that writes to the collection that runs it would never stop, so
-Pannier refuses to nest deeper than `store.MaxHookDepth` (8): the write fails with an
+Pannier refuses to nest deeper than 8 levels: the write fails with an
 error that matches `store.ErrHookDepth` and names the chain, such as
 `echo → echo → … → echo`.
 
@@ -231,7 +231,7 @@ BeforeCommit: func(ctx context.Context, e store.Event) error {
 		return nil // our own write
 	}
 	ctx = context.WithValue(ctx, syncing{}, true)
-	_, err := pannier.From(ctx).Store().Update(ctx, access.SystemPrincipal("mirror"), "mirrors", …)
+	_, err := pannier.From(ctx).System("mirror").Collection("mirrors").Update(ctx, id, …)
 	return err
 },
 ```
@@ -360,15 +360,12 @@ pannier.Hook{
 		if author == "" {
 			return nil
 		}
-		s := pannier.From(ctx).Store()
-		system := access.SystemPrincipal("article-count")
-		page, err := s.List(ctx, system, "articles", store.ListOptions{
-			Limit: 1, Filters: []store.Filter{{Path: "author", Values: []string{author}}},
-		})
+		system := pannier.From(ctx).System("article-count")
+		page, err := system.Collection("articles").Where("author", pannier.Eq, author).Limit(1).List(ctx)
 		if err != nil {
 			return err
 		}
-		_, err = s.Update(ctx, system, "authors", author, map[string]any{"article_count": page.Total})
+		_, err = system.Collection("authors").Update(ctx, author, map[string]any{"article_count": page.Total})
 		return err
 	},
 }
@@ -468,7 +465,7 @@ func (IndexArticle) JobOptions() queue.Options {
 }
 
 func (j IndexArticle) Handle(ctx context.Context) error {
-	article, err := pannier.From(ctx).Store().Get(ctx, access.SystemPrincipal("search"), "articles", j.ID)
+	article, err := pannier.From(ctx).System("search").Collection("articles").Get(ctx, j.ID)
 	if errors.Is(err, store.ErrNotFound) {
 		return search.Remove(ctx, j.ID) // deleted or unpublished
 	}

@@ -8,6 +8,98 @@ release may break the public API; a patch release never does. See
 
 ## Unreleased
 
+## [0.7.0] - 2026-12-26
+
+Starters: what changed in them since v0.6.2 is `git diff v0.6.2 v0.7.0 -- starters/`.
+
+### Breaking
+
+What 1.0 promises to keep is decided ([ADR 0056](docs/adr/0056-what-1-0-promises.md)), and
+what it does not promise becomes private. The starters need no change for it.
+
+- **`Pannier.Store()` is gone.** The content API does the same work with the same checks:
+
+  | Instead of | Write |
+  | --- | --- |
+  | `cms.Store().List(ctx, p, "articles", store.ListOptions{…})` | `cms.As(p).Collection("articles").Where(…).List(ctx)` |
+  | `cms.Store().Create(ctx, access.SystemPrincipal("Import"), "articles", v)` | `cms.System("Import").Collection("articles").Create(ctx, v)` |
+  | `cms.Store().History(ctx, p, "articles", id)` | `cms.As(p).Collection("articles").Versions(ctx, id)` (new) |
+  | `cms.Store().ListMedia`, `UpdateMedia`, `DeleteMedia` | `cms.As(p).Media()` with `List`, `Get`, `Update`, `Delete`, `Versions` (new) |
+  | `cms.Store().Submit(…)` | `cms.System("Import").Submit(ctx, "contact", answers)` (new) |
+
+- **What only Pannier's scheduler and admin call is private:** `Pannier.PublishDue`,
+  `DeliverWebhooks`, `FetchCalendars`, `NotifyTokenExpiry`, `SyncDeclaredWebhooks`,
+  `ServeStdio`, the eight `Prune…` methods, `OpenPreview`, `CheckPreview`, `ReadPreview`,
+  `SavePreviewValues`, the job `DeliverWebhooks`, and the names of the scheduled tasks
+  (`PublishDueTask`, `forms.PruneTask`, `webhooks.DeliverTask`, `calendars.FetchTask` and the
+  others). The commands that do the same work by hand stay.
+- **Packages `store`, `audit`, `version` and `mailer` keep what sites use.** Their code is
+  under `internal/`; the packages stay where they were and name the errors, options, records,
+  events, image presets and transports, so code that uses those does not change. A name that
+  is gone was the engine's: its tables, migrations, limits and functions such as
+  `version.Append`. If your site used one, [say so](https://github.com/panniercms/pannier/issues).
+- **Packages `openapi`, `gogen` and `tsgen` are private.** `pannier:generate` and
+  `Pannier.OpenAPI` are how a site uses them.
+- **Five names that misled have new ones.** The old ones work through 0.7 and go in 0.8:
+
+  | Now | Was |
+  | --- | --- |
+  | `Config.BackgroundWorkflows` | `Config.Workflows` |
+  | package `webhooks/receiver` | package `webhook` (`go fix -inline ./...` rewrites it) |
+  | `pannier:workflows` | `pannier:workflow` |
+  | `pannier:token --notify-expiring` | `pannier:tokens notify` |
+  | `PUT /api/v1/releases/{id}/schedule` | `POST` |
+
+- **Package `payments` is marked experimental**: it may change in any minor release, after 1.0
+  too, until the CHANGELOG says otherwise. Nothing in it changes with this.
+- **The names 0.6 deprecated are gone** from the root package, now in `seo`, `webhooks` and
+  `forms`: run `go fix -inline ./...` on 0.6 first ([docs/upgrading.md](docs/upgrading.md)).
+
+- **A visitor gets no cookie from a page that needs none.** The session's cookie and
+  `XSRF-TOKEN` came with every page of a site; now only with one that uses the session, such as
+  a page with a form. If a script of yours reads the `XSRF-TOKEN` cookie to post from a page
+  without a form, put `{{csrfToken}}` in the page or set `Site.VisitorSessions: true`
+  ([docs/application.md](docs/application.md#cookies)). Check what your privacy page says.
+- **A menu entry to an address is active for the pages under it**: `/guides` on
+  `/guides/forms`, as an entry to a page of a page tree already was. A home page's entry, the
+  site's or a language's, is active only there. In templates its `URL` stays the path the
+  editor wrote (`/guides`, not `https://example.com/guides`); `_menu` in the API and
+  `Content.Menu` still give the whole address. If your template compares `.URL` with an
+  address, or works out the section itself, use `.Active` ([docs/menus.md](docs/menus.md)).
+  A site made from the Journal has a test of its menu, `TestTheMenu`, to change:
+  `<a href="/articles">Articles</a>`.
+- **Laravel Go v0.6.0** is needed. If your `bootstrap/app.go` lists its proxies, rename
+  `m.Proxies` to `m.TrustedProxies`; the build names the line. Models of your own without a
+  `TableName` may read another table, such as `feedback` for `feedbacks`, and the build does
+  **not** say so: check them before you deploy
+  ([docs/upgrading.md](docs/upgrading.md#laravel-go-v060-07)).
+
+### Added
+
+- **`Site.Pages` lists the pages that are not records**, such as `/articles` or a guide read from
+  a file, in the sitemap and `llms.txt`, with `Section` and `Updated` new on `seo.Page`
+  ([docs/seo.md](docs/seo.md#pages-that-are-not-records)). The Journal lists its home page and
+  its lists, which its sitemap left out; copy `content/pages.go` and the `Pages` line in
+  `content/content.go` into a site made from it.
+- **Sitemaps a person can read**: opened in a browser, they show an address on each line. The
+  stylesheet is at `/sitemaps/style.css`, and at `/api/v1/seo/sitemaps/style.css` for a front
+  end that proxies them.
+- `Content.Media()`, with `List`, `Get`, `Folders`, `Update`, `Delete` and `Versions`;
+  `Versions` on a query; and `Content.Submit`, for a form filled in by code.
+- **A new site comes with its own container image.** `pannier-new` copies a `Dockerfile` that
+  any host can run: the server, the scheduler and the queue's worker in one container, none of them
+  as root, tables brought up to date on each start (a change that would delete data stops
+  and asks for `ALLOW_DATA_LOSS=yes`), everything that changes in `/data`.
+  `site restore`, in the container, replaces the running site's content with a backup, which is
+  how content made on your computer goes online. New guide: [Putting a site online](docs/deploy.md), which
+  also says what to copy into a site you already have.
+- **`TRUSTED_PROXIES`** in the starters: the networks of the proxies in front of the site,
+  without editing code.
+- **Pannier can be tried without Go**, from this release on: `docker run --rm -p 8000:8000
+  ghcr.io/panniercms/pannier` is the Studio starter with its demo content, and prints the
+  admin's address, email and password. It is for looking around, not a base for a site.
+- `pannier:restore --stopped-here`, when this machine's own processes are already stopped.
+
 ## [0.6.2] - 2026-12-23
 
 Starters: what changed in them since v0.6.1 is `git diff v0.6.1 v0.6.2 -- starters/`.

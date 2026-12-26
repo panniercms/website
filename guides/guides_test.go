@@ -39,8 +39,8 @@ func TestEveryGuideIsGrouped(t *testing.T) {
 }
 
 // Every link from a guide or the changelog to the site leads to a guide,
-// a release or a picture that exists, at an anchor the page has; links
-// to Pannier's repository are at the guides' version.
+// a release or a picture that exists, at an anchor the page has; a
+// guide's own links into Pannier's repository are at the guides' version.
 func TestEveryInternalLinkAndAnchor(t *testing.T) {
 	lib, err := guides.Load()
 	if err != nil {
@@ -68,6 +68,12 @@ func TestEveryInternalLinkAndAnchor(t *testing.T) {
 			}
 			switch {
 			case u.Host == "github.com" && strings.HasPrefix(u.Path, "/panniercms/pannier/"):
+				// Written in full by the guide: the issues, and what to
+				// copy from the starters as they are now.
+				repo := strings.TrimPrefix(u.Path, "/panniercms/pannier")
+				if repo == "/issues" || strings.HasPrefix(repo, "/tree/main/") {
+					continue
+				}
 				if !strings.Contains(u.Path, "/"+lib.Source.Version+"/") && !strings.HasSuffix(u.Path, "/"+lib.Source.Version) {
 					t.Errorf("%s: %s does not point at %s", p.name, link, lib.Source.Version)
 				}

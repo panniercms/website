@@ -33,7 +33,7 @@ type Layout struct {
 	// Library is the guides, for the version and the search box.
 	Library *guides.Library
 	// Section is the part of the site the page is in ("guides",
-	// "starters", "changelog"), which the menu marks.
+	// "starters", "changelog").
 	Section string
 	// Path is the request's path.
 	Path string
@@ -65,16 +65,6 @@ func pageMeta(r *web.Request, p seo.Page) (*seo.Meta, error) {
 		p.Path = r.URL.RequestURI()
 	}
 	return pannier.From(r).Site().SEOPage(r, p)
-}
-
-// InSection reports whether a menu entry leads to the section the page is
-// in, such as /guides on a guide's page: Pannier's menus mark a link to an
-// address current only on that address.
-func (l Layout) InSection(url string) bool {
-	if url == "" || l.Section == "" {
-		return false
-	}
-	return strings.TrimSuffix(url, "/") == "/"+l.Section
 }
 
 // text returns a site string (content/strings.go).

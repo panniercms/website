@@ -1,7 +1,7 @@
 # panniercms.com
 
 The website of [Pannier](https://github.com/panniercms/pannier), built with Pannier
-v0.6.2 as any site would be: it depends on the release from the Go module proxy, with no
+v0.7.0 as any site would be: it depends on the release from the Go module proxy, with no
 `replace`. The home page, the starters, About and Privacy, the menus and every phrase of
 the templates are content in Pannier's admin; the guides and the changelog are Pannier's
 own Markdown, copied into `guides/` and rendered by the site.
