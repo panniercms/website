@@ -12,6 +12,10 @@ import (
 
 	"github.com/panniercms/pannier"
 	"github.com/panniercms/pannier/access"
+	"github.com/panniercms/pannier/richtext"
+	"github.com/panniercms/pannier/version"
+
+	"panniercms.com/site/seed"
 )
 
 // replaced are the seed's pictures that were taken again, each under a new
@@ -33,9 +37,16 @@ var reworded = []struct{ field, from, to string }{
 		"Define collections in Go and get the tables, a REST API, permissions and an admin, in one binary."},
 }
 
+// added are the parts of the home page the seed gained since, each with the
+// field that says whether the page ever had it, first. A page that never had
+// the part gets the seed's; one whose editor emptied it stays without.
+var added = [][]string{
+	{"agents_heading", "agents_kicker", "agents_intro", "agents_split", "agents_note"},
+}
+
 // Pictures puts the pictures that were taken again on the home page where
-// it still shows the old ones, and the seed's newer words where it still has
-// the old ones. The seed leaves a home page someone edited
+// it still shows the old ones, the seed's newer words where it still has the
+// old ones, and the parts the page has never had. The seed leaves a home page someone edited
 // alone, and this changes nothing else on it: another picture an editor
 // chose stays, and so does everything they wrote.
 type Pictures struct{}
@@ -90,10 +101,13 @@ func (*Pictures) Run(ctx context.Context, c *console.Console) error {
 			changed[w.field] = value
 		}
 	}
+	id := home["id"].(string)
+	if err := addParts(ctx, sys.Collection("home"), id, changed); err != nil {
+		return err
+	}
 	if len(changed) == 0 {
 		return nil
 	}
-	id := home["id"].(string)
 	if _, err := sys.Collection("home").Update(ctx, id, changed); err != nil {
 		return err
 	}
@@ -104,6 +118,38 @@ func (*Pictures) Run(ctx context.Context, c *console.Console) error {
 		}
 	}
 	c.Successf("The home page has the seed's newer %v.", slices.Sorted(maps.Keys(changed)))
+	return nil
+}
+
+// addParts puts in changed the seed's fields of each part in added that no
+// version of the home page has had.
+func addParts(ctx context.Context, home *pannier.Query, id string, changed map[string]any) error {
+	versions, err := home.Versions(ctx, id)
+	if err != nil {
+		return err
+	}
+	var seeded []map[string]any
+	raw, err := seed.Files.ReadFile("content/home.json")
+	if err != nil {
+		return err
+	}
+	if err := json.Unmarshal(raw, &seeded); err != nil {
+		return err
+	}
+	for _, fields := range added {
+		if slices.ContainsFunc(versions, func(v version.Version) bool { return slices.Contains(v.Changed, fields[0]) }) {
+			continue
+		}
+		for _, field := range fields {
+			value := seeded[0][field]
+			if field == "agents_note" { // rich text, which the seed writes as Markdown
+				if value, err = richtext.FromMarkdown(value.(string), nil); err != nil {
+					return err
+				}
+			}
+			changed[field] = value
+		}
+	}
 	return nil
 }
 

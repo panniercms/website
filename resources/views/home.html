@@ -72,6 +72,22 @@
   </section>
   {{end}}
 
+  {{if $h.agents_heading}}
+  <section id="agents" class="agents wrap" aria-labelledby="agents-title">
+    <div class="section-head">
+      {{with $h.agents_kicker}}<span class="kicker"{{editable $h "agents_kicker"}}>{{.}}</span>{{end}}
+      <h2 id="agents-title"{{editable $h "agents_heading"}}>{{$h.agents_heading}}</h2>
+      {{with $h.agents_intro}}<p{{editable $h "agents_intro"}}>{{.}}</p>{{end}}
+    </div>
+    {{with records $h.agents_split}}
+    <div class="split"{{editable $h "agents_split"}}>
+      {{range .}}<div><h3>{{.heading}}</h3>{{with lines .points}}<ul>{{range .}}<li>{{inline .}}</li>{{end}}</ul>{{end}}</div>{{end}}
+    </div>
+    {{end}}
+    {{with $h.agents_note}}<div class="split-note"{{editable $h "agents_note"}}>{{richtext .}}</div>{{end}}
+  </section>
+  {{end}}
+
   {{if or .Lead .Starters}}
   <section id="starters" class="starters wrap" aria-labelledby="starters-title">
     <div class="section-head">

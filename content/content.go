@@ -85,6 +85,15 @@ var Home = &schema.Collection{
 			schema.LongText("text", schema.Max(200)),
 		}, schema.Label("What the code gives"), schema.MaxItems(8), schema.Section("For developers")),
 
+		schema.Text("agents_kicker", schema.Label("Note above"), schema.Max(40), schema.Section("With agents")),
+		schema.Text("agents_heading", schema.Label("Heading"), schema.Max(120), schema.Section("With agents"), schema.Help("Why use Pannier when an agent could write it all. Empty leaves the section out.")),
+		schema.LongText("agents_intro", schema.Label("Introduction"), schema.Max(400), schema.Section("With agents")),
+		schema.Group("agents_split", []*schema.Field{
+			schema.Text("heading", schema.Required, schema.Max(60)),
+			schema.LongText("points", schema.Max(600), schema.Help("One point per line. `code` in backquotes is shown as code.")),
+		}, schema.Label("Who writes what"), schema.MaxItems(2), schema.Section("With agents"), schema.Help("Two lists side by side: what an agent writes, then what Pannier already has, which is shown stronger.")),
+		schema.RichText("agents_note", schema.Label("Note under the lists"), schema.Section("With agents")),
+
 		schema.Text("starters_kicker", schema.Label("Note above"), schema.Max(40), schema.Section("Starters")),
 		schema.Text("starters_heading", schema.Label("Heading"), schema.Max(120), schema.Section("Starters")),
 		schema.LongText("starters_intro", schema.Label("Introduction"), schema.Max(300), schema.Section("Starters"), schema.Help("The starters themselves are under Starters; the one set as the lead is shown large.")),

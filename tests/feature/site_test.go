@@ -40,6 +40,7 @@ func TestEveryPageAnswers(t *testing.T) {
 			"Content in Go. An admin for people.", "<b>Beta</b> Pannier 0.7, on Laravel Go",
 			"Made for the people who write, book and publish.", "Every file in one library.",
 			`<span class="k">var</span> Articles = &amp;schema.Collection{`, "Twelve lines of Go.",
+			`id="agents"`, "Why spend the tokens?", "What your agent writes", "What is already there", `href="/guides/agents"`,
 			"Fernhallow, a guesthouse that takes bookings", "Studio, a small business", "Journal, a magazine",
 			"Everything is free", "A site of your own in two commands.", `id="beta"`,
 			`"@type":"SoftwareSourceCode"`, `"@type":"WebSite"`, `.jpg 720w, `, `.jpg 1200w, `, `.webp 1800w"`, `media="(prefers-color-scheme: dark)"`,

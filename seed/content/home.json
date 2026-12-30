@@ -45,6 +45,14 @@
       {"label": "Articles in the admin", "text": "A table to browse, the editor, Draft and Published, history."},
       {"label": "Roles decide who may", "text": "Read, create, update, publish, per collection and per field."}
     ],
+    "agents_kicker": "With coding agents",
+    "agents_heading": "Your agent could build all this. Why spend the tokens?",
+    "agents_intro": "An agent can write you an admin. Then come permissions, history, migrations, and the bug that only shows when two people book at once. Pannier is that part, already written and tested. Spend your tokens on what makes your site yours.",
+    "agents_split": [
+      {"heading": "What your agent writes", "points": "Your collections, a few lines of Go each\nYour templates and styles\nThe rules only your business has"},
+      {"heading": "What is already there", "points": "Drafts, versions you can restore, and an audit log\nPermissions by role, collection, field and record\nBookings that cannot overlap, even when two arrive at once\nMigrations that refuse to lose data unless you ask\nPasskeys, two-step sign-in and tokens that expire\nAn admin in 14 languages, for keyboards and screen readers too"}
+    ],
+    "agents_note": "Agents can work on the content too, through [Pannier's MCP tools](/guides/agents). They save drafts unless you let them publish, and the history says which agent changed what.",
     "starters_kicker": "Starters",
     "starters_heading": "Begin with a whole site.",
     "starters_intro": "A starter is a site you copy and make your own: collections, templates, styles and demo content. Nothing ties it to the starter afterwards.",
